@@ -1,0 +1,419 @@
+make: вход в каталог «/home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp»
+mkdir -p .coverage-gtest
+cd .coverage-gtest && g++ -std=c++17 -Wall -Wextra -Wpedantic -O0 -g --coverage ../gtest_tests.cpp ../Serialization.cpp ../Array.cpp ../ForwardList.cpp ../List.cpp ../Queue.cpp ../Stack.cpp ../FullBinaryTree.cpp -lgtest_main -lgtest -pthread -o runner
+cd .coverage-gtest && rm -f *.gcda *.gcov && ./runner && gcov -b runner-*.gcno && python3 ../coverage.py --output ../coverage-gtest.html --minimum 85
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from Lab3
+[ RUN      ] Lab3.array
+[       OK ] Lab3.array (0 ms)
+[ RUN      ] Lab3.lists
+[       OK ] Lab3.lists (0 ms)
+[ RUN      ] Lab3.stack_queue
+[       OK ] Lab3.stack_queue (0 ms)
+[ RUN      ] Lab3.tree
+[       OK ] Lab3.tree (0 ms)
+[ RUN      ] Lab3.hash
+[       OK ] Lab3.hash (4 ms)
+[ RUN      ] Lab3.serialization
+[       OK ] Lab3.serialization (1 ms)
+[ RUN      ] Lab3.objects
+[       OK ] Lab3.objects (0 ms)
+[ RUN      ] Lab3.empty_objects
+[       OK ] Lab3.empty_objects (0 ms)
+[ RUN      ] Lab3.linear_mode
+[       OK ] Lab3.linear_mode (1 ms)
+[ RUN      ] Lab3.double_mode
+[       OK ] Lab3.double_mode (1 ms)
+[----------] 10 tests from Lab3 (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (10 ms total)
+[  PASSED  ] 10 tests.
+File '/usr/include/c++/13/bits/basic_string.tcc'
+Lines executed:22.22% of 108
+Branches executed:12.50% of 48
+Taken at least once:8.33% of 48
+Calls executed:11.11% of 72
+Creating 'basic_string.tcc.gcov'
+
+File '/usr/include/c++/13/bits/stl_iterator_base_types.h'
+Lines executed:100.00% of 1
+No branches
+No calls
+Creating 'stl_iterator_base_types.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_iterator_base_funcs.h'
+Lines executed:100.00% of 3
+No branches
+No calls
+Creating 'stl_iterator_base_funcs.h.gcov'
+
+File '/usr/include/c++/13/bits/basic_string.h'
+Lines executed:72.92% of 48
+Branches executed:56.25% of 32
+Taken at least once:34.38% of 32
+Calls executed:50.00% of 50
+Creating 'basic_string.h.gcov'
+
+File '/usr/include/c++/13/bits/move.h'
+Lines executed:44.12% of 136
+No branches
+No calls
+Creating 'move.h.gcov'
+
+File '/usr/include/c++/13/bits/new_allocator.h'
+Lines executed:43.71% of 167
+Branches executed:25.00% of 128
+Taken at least once:12.50% of 128
+Calls executed:32.67% of 202
+Creating 'new_allocator.h.gcov'
+
+File '/usr/include/c++/13/bits/allocator.h'
+Lines executed:80.00% of 5
+No branches
+Calls executed:50.62% of 241
+Creating 'allocator.h.gcov'
+
+File '../Array.cpp'
+Lines executed:98.57% of 70
+Branches executed:100.00% of 60
+Taken at least once:80.00% of 60
+Calls executed:87.80% of 41
+Creating 'Array.cpp.gcov'
+
+File '/usr/include/c++/13/bits/stl_uninitialized.h'
+Lines executed:62.10% of 248
+Branches executed:60.87% of 46
+Taken at least once:50.00% of 46
+Calls executed:46.10% of 141
+Creating 'stl_uninitialized.h.gcov'
+
+File '/usr/include/c++/13/bits/alloc_traits.h'
+Lines executed:100.00% of 10
+Branches executed:20.00% of 20
+Taken at least once:10.00% of 20
+Calls executed:47.31% of 93
+Creating 'alloc_traits.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_algobase.h'
+Lines executed:28.87% of 239
+Branches executed:20.00% of 50
+Taken at least once:16.00% of 50
+Calls executed:36.23% of 69
+Creating 'stl_algobase.h.gcov'
+
+File '/usr/include/c++/13/tuple'
+Lines executed:58.54% of 164
+No branches
+Calls executed:50.77% of 65
+Creating 'tuple.gcov'
+
+File '/usr/include/c++/13/bits/stl_vector.h'
+Lines executed:63.23% of 941
+Branches executed:56.25% of 192
+Taken at least once:31.77% of 192
+Calls executed:54.58% of 469
+Creating 'stl_vector.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_construct.h'
+Lines executed:58.28% of 151
+Branches executed:44.44% of 36
+Taken at least once:38.89% of 36
+Calls executed:55.22% of 67
+Creating 'stl_construct.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_iterator.h'
+Lines executed:76.09% of 230
+No branches
+Calls executed:75.00% of 60
+Creating 'stl_iterator.h.gcov'
+
+File '/usr/include/c++/13/bits/unique_ptr.h'
+Lines executed:69.81% of 212
+Branches executed:50.00% of 36
+Taken at least once:33.33% of 36
+Calls executed:61.34% of 119
+Creating 'unique_ptr.h.gcov'
+
+File '/usr/include/c++/13/bits/vector.tcc'
+Lines executed:52.02% of 396
+Branches executed:48.57% of 70
+Taken at least once:30.00% of 70
+Calls executed:44.59% of 231
+Creating 'vector.tcc.gcov'
+
+File '../ForwardList.h'
+No executable lines
+No branches
+No calls
+Removing 'ForwardList.h.gcov'
+
+File '../ForwardList.cpp'
+Lines executed:98.98% of 98
+Branches executed:91.30% of 138
+Taken at least once:65.94% of 138
+Calls executed:79.89% of 174
+Creating 'ForwardList.cpp.gcov'
+
+File '/usr/include/c++/13/bits/char_traits.h'
+Lines executed:11.50% of 113
+Branches executed:10.34% of 58
+Taken at least once:6.90% of 58
+Calls executed:13.33% of 15
+Creating 'char_traits.h.gcov'
+
+File '/usr/include/c++/13/new'
+Lines executed:17.39% of 23
+No branches
+No calls
+Creating 'new.gcov'
+
+File '/usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h'
+Lines executed:40.00% of 10
+No branches
+No calls
+Creating 'c++config.h.gcov'
+
+File '/usr/include/c++/13/bits/cpp_type_traits.h'
+Lines executed:50.00% of 8
+No branches
+No calls
+Creating 'cpp_type_traits.h.gcov'
+
+File '/usr/include/c++/13/bits/deque.tcc'
+Lines executed:11.54% of 156
+Branches executed:15.38% of 26
+Taken at least once:7.69% of 26
+Calls executed:10.71% of 56
+Creating 'deque.tcc.gcov'
+
+File '/usr/include/c++/13/bits/stl_deque.h'
+Lines executed:77.94% of 399
+Branches executed:90.00% of 40
+Taken at least once:55.00% of 40
+Calls executed:71.31% of 122
+Creating 'stl_deque.h.gcov'
+
+File '../FullBinaryTree.h'
+No executable lines
+No branches
+No calls
+Removing 'FullBinaryTree.h.gcov'
+
+File '/usr/include/c++/13/ext/alloc_traits.h'
+Lines executed:100.00% of 2
+No branches
+No calls
+Creating 'alloc_traits.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_queue.h'
+Lines executed:100.00% of 35
+No branches
+Calls executed:100.00% of 13
+Creating 'stl_queue.h.gcov'
+
+File '../FullBinaryTree.cpp'
+Lines executed:98.00% of 50
+Branches executed:100.00% of 70
+Taken at least once:74.29% of 70
+Calls executed:93.75% of 64
+Creating 'FullBinaryTree.cpp.gcov'
+
+File '../List.cpp'
+Lines executed:91.30% of 92
+Branches executed:80.43% of 92
+Taken at least once:58.70% of 92
+Calls executed:62.65% of 83
+Creating 'List.cpp.gcov'
+
+File '../List.h'
+No executable lines
+No branches
+No calls
+Removing 'List.h.gcov'
+
+File '../Queue.cpp'
+Lines executed:98.44% of 64
+Branches executed:100.00% of 52
+Taken at least once:80.77% of 52
+Calls executed:90.62% of 32
+Creating 'Queue.cpp.gcov'
+
+File '../Serialization.cpp'
+Lines executed:100.00% of 27
+Branches executed:100.00% of 44
+Taken at least once:75.00% of 44
+Calls executed:89.58% of 48
+Creating 'Serialization.cpp.gcov'
+
+File '../Stack.cpp'
+Lines executed:98.11% of 53
+Branches executed:100.00% of 50
+Taken at least once:80.00% of 50
+Calls executed:90.62% of 32
+Creating 'Stack.cpp.gcov'
+
+File '../gtest_tests.cpp'
+Lines executed:100.00% of 50
+No branches
+Calls executed:100.00% of 50
+Creating 'gtest_tests.cpp.gcov'
+
+File '/usr/include/gtest/internal/gtest-internal.h'
+Lines executed:85.71% of 35
+Branches executed:41.46% of 82
+Taken at least once:20.73% of 82
+Calls executed:48.28% of 58
+Creating 'gtest-internal.h.gcov'
+
+File '/usr/include/gtest/gtest-printers.h'
+Lines executed:0.00% of 183
+Branches executed:0.00% of 44
+Taken at least once:0.00% of 44
+Calls executed:0.00% of 82
+Creating 'gtest-printers.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_pair.h'
+Lines executed:100.00% of 9
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+Calls executed:85.71% of 7
+Creating 'stl_pair.h.gcov'
+
+File '../OpenTable.h'
+Lines executed:96.73% of 336
+Branches executed:100.00% of 112
+Taken at least once:89.29% of 112
+Calls executed:95.80% of 143
+Creating 'OpenTable.h.gcov'
+
+File '/usr/include/c++/13/bits/predefined_ops.h'
+Lines executed:72.73% of 11
+No branches
+Calls executed:71.43% of 7
+Creating 'predefined_ops.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_heap.h'
+Lines executed:0.00% of 48
+Branches executed:0.00% of 28
+Taken at least once:0.00% of 28
+Calls executed:0.00% of 65
+Creating 'stl_heap.h.gcov'
+
+File '/usr/include/c++/13/bits/stl_algo.h'
+Lines executed:83.72% of 86
+Branches executed:85.71% of 56
+Taken at least once:66.07% of 56
+Calls executed:87.06% of 85
+Creating 'stl_algo.h.gcov'
+
+File '/usr/include/c++/13/bit'
+Lines executed:91.67% of 12
+Branches executed:100.00% of 2
+Taken at least once:50.00% of 2
+Calls executed:100.00% of 1
+Creating 'bit.gcov'
+
+File '/usr/include/gtest/gtest.h'
+Lines executed:57.38% of 61
+Branches executed:25.00% of 48
+Taken at least once:12.50% of 48
+Calls executed:22.58% of 62
+Creating 'gtest.h.gcov'
+
+File '/usr/include/c++/13/initializer_list'
+Lines executed:100.00% of 9
+No branches
+Calls executed:100.00% of 4
+Creating 'initializer_list.gcov'
+
+File '../framework_cases.h'
+Lines executed:100.00% of 142
+Branches executed:52.32% of 2756
+Taken at least once:26.45% of 2756
+Calls executed:37.72% of 3065
+Creating 'framework_cases.h.gcov'
+
+File '/usr/include/gtest/gtest-assertion-result.h'
+Lines executed:50.00% of 6
+Branches executed:0.00% of 2
+Taken at least once:0.00% of 2
+Calls executed:20.00% of 5
+Creating 'gtest-assertion-result.h.gcov'
+
+File '/usr/include/c++/13/bits/charconv.h'
+Lines executed:65.38% of 26
+Branches executed:66.67% of 12
+Taken at least once:50.00% of 12
+No calls
+Creating 'charconv.h.gcov'
+
+File '../ObjectIO.h'
+Lines executed:100.00% of 21
+Branches executed:100.00% of 98
+Taken at least once:60.20% of 98
+Calls executed:85.83% of 120
+Creating 'ObjectIO.h.gcov'
+
+File '../HashSet.h'
+Lines executed:97.44% of 39
+Branches executed:100.00% of 30
+Taken at least once:73.33% of 30
+Calls executed:92.98% of 57
+Creating 'HashSet.h.gcov'
+
+File '../Hash.h'
+Lines executed:100.00% of 18
+Branches executed:100.00% of 4
+Taken at least once:100.00% of 4
+Calls executed:100.00% of 12
+Creating 'Hash.h.gcov'
+
+File '/usr/include/gtest/internal/gtest-type-util.h'
+Lines executed:0.00% of 20
+Branches executed:0.00% of 16
+Taken at least once:0.00% of 16
+Calls executed:0.00% of 15
+Creating 'gtest-type-util.h.gcov'
+
+File '/usr/include/gtest/gtest-message.h'
+No executable lines
+No branches
+No calls
+Removing 'gtest-message.h.gcov'
+
+File '/usr/include/gtest/internal/gtest-port.h'
+Lines executed:0.00% of 1
+No branches
+No calls
+Creating 'gtest-port.h.gcov'
+
+File '/usr/include/c++/13/bits/ios_base.h'
+Lines executed:100.00% of 2
+No branches
+No calls
+Creating 'ios_base.h.gcov'
+
+File '/usr/include/c++/13/typeinfo'
+Lines executed:0.00% of 2
+Branches executed:0.00% of 2
+Taken at least once:0.00% of 2
+No calls
+Creating 'typeinfo.gcov'
+
+Lines executed:62.56% of 5376
+Array.cpp: 69/70 (98.57%)
+ForwardList.cpp: 97/98 (98.98%)
+List.cpp: 84/92 (91.30%)
+Queue.cpp: 63/64 (98.44%)
+Stack.cpp: 52/53 (98.11%)
+FullBinaryTree.cpp: 49/50 (98.00%)
+Hash.h: 18/18 (100.00%)
+HashSet.h: 38/39 (97.44%)
+OpenTable.h: 321/332 (96.69%)
+Serialization.cpp: 27/27 (100.00%)
+ObjectIO.h: 21/21 (100.00%)
+839/864 (97.1%)
+make: выход из каталога «/home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp»

@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=TB, bgcolor="white", dpi=160]; node [shape=record,fontname="DejaVu Sans",fontsize=10]; edge [dir=both,arrowtail=diamond,arrowhead=none];
+ArrayADT [label="{ArrayADT|- data, count, capacity|+ push, insert, get, remove, set}"];
+SinglyList [label="{SinglyList|- head, tail, count|+ pushBack, removeValue, values}"];
+DoublyList [label="{DoublyList|- head, tail, count|+ pushFront, removeBack, values}"];
+QueueADT [label="{QueueADT|- data, frontIndex, count, capacity|+ push, pop, get}"];
+StackADT [label="{StackADT|- data, count, capacity|+ push, pop, get}"];
+FullBinaryTree [label="{FullBinaryTree|- root, insertionOrder|+ insert, contains, isFull}"];
+HashSet [label="{HashSet|- buckets, count|+ add, remove, has}"];
+OpenTable [label="{OpenTable|- slots, mask, live, tombs, doubleHashing, maxLoad|+ put, find, erase, entries}"];
+SinglyNode [label="{SinglyNode|- value, next}"];
+DoublyNode [label="{DoublyNode|- value, prev, next}"];
+TreeNode [label="{TreeNode|- value, left, right}"];
+Slot [label="{Slot|- state, key, value}"];
+SinglyList -> SinglyNode;
+DoublyList -> DoublyNode;
+FullBinaryTree -> TreeNode;
+HashSet -> SinglyList;
+OpenTable -> Slot;
+}

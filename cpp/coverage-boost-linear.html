@@ -1,0 +1,613 @@
+<meta charset="utf-8"><title>C++ coverage</title><h1>Coverage: 318/332 (95.8%)</h1><table border=1><tr><th>File</th><th>Lines</th><th>Coverage</th></tr><tr><td>OpenTable.h</td><td>318/332</td><td>95.78%</td></tr></table><h2>OpenTable.h: 318/332</h2><pre><span style="background:white">        -:    0:Source:OpenTable.h</span>
+<span style="background:white">        -:    1:#ifndef OPEN_TABLE_H</span>
+<span style="background:white">        -:    2:#define OPEN_TABLE_H</span>
+<span style="background:white">        -:    3:</span>
+<span style="background:white">        -:    4:#include &quot;Hash.h&quot;</span>
+<span style="background:white">        -:    5:</span>
+<span style="background:white">        -:    6:#include &lt;cstddef&gt;</span>
+<span style="background:white">        -:    7:#include &lt;string&gt;</span>
+<span style="background:white">        -:    8:#include &lt;vector&gt;</span>
+<span style="background:white">        -:    9:</span>
+<span style="background:white">        -:   10:// Задание 6.1, вариант 1: хеш-таблица с открытой адресацией.</span>
+<span style="background:white">        -:   11:// Все пары лежат прямо в массиве ячеек; при коллизии ищется другая ячейка</span>
+<span style="background:white">        -:   12:// по последовательности проб idx, idx + step, idx + 2*step, ... (по модулю</span>
+<span style="background:white">        -:   13:// размера):</span>
+<span style="background:white">        -:   14://   - линейное апробирование: step = 1;</span>
+<span style="background:white">        -:   15://   - двойное хеширование: step = h2(key), вторая хеш-функция (нечётная).</span>
+<span style="background:white">        -:   16:// Размер таблицы — степень двойки, поэтому нечётный шаг взаимно прост с ним</span>
+<span style="background:white">        -:   17:// и последовательность проб обходит все ячейки. Удаление помечает ячейку</span>
+<span style="background:white">        -:   18:// «надгробием». Если заполнение (с учётом надгробий) превышает maxLoad,</span>
+<span style="background:white">        -:   19:// таблица перестраивается: удваивается или просто очищается от надгробий.</span>
+<span style="background:white">        -:   20:template &lt;typename V&gt;</span>
+<span style="background:white">        -:   21:class OpenTable</span>
+<span style="background:white">        -:   22:{</span>
+<span style="background:white">        -:   23:private:</span>
+<span style="background:white">        -:   24:    enum class State : unsigned char { Empty, Used, Deleted };</span>
+<span style="background:white">        -:   25:</span>
+<span style="background:white">        -:   26:    struct Slot</span>
+<span style="background:white">        -:   27:    {</span>
+<span style="background:white">        -:   28:        State state = State::Empty;</span>
+<span style="background:white">        -:   29:        std::string key;</span>
+<span style="background:white">        -:   30:        V value{};</span>
+<span style="background:white">        -:   31:    };</span>
+<span style="background:white">        -:   32:</span>
+<span style="background:white">        -:   33:    std::vector&lt;Slot&gt; slots;</span>
+<span style="background:white">        -:   34:    std::size_t mask;</span>
+<span style="background:white">        -:   35:    std::size_t live = 0;</span>
+<span style="background:white">        -:   36:    std::size_t tombs = 0;</span>
+<span style="background:white">        -:   37:    bool doubleHashing;</span>
+<span style="background:white">        -:   38:    double maxLoad;</span>
+<span style="background:white">        -:   39:</span>
+<span style="background:#d8f5d0">      841:   40:    std::size_t start(const std::string&amp; key) const</span>
+<span style="background:white">        -:   41:    {</span>
+<span style="background:#d8f5d0">      841:   42:        return static_cast&lt;std::size_t&gt;(hashFNV(key) &amp; mask);</span>
+<span style="background:white">        -:   43:    }</span>
+<span style="background:#d8f5d0">       43:   40:    std::size_t start(const std::string&amp; key) const</span>
+<span style="background:white">        -:   41:    {</span>
+<span style="background:#d8f5d0">       43:   42:        return static_cast&lt;std::size_t&gt;(hashFNV(key) &amp; mask);</span>
+<span style="background:white">        -:   43:    }</span>
+<span style="background:#d8f5d0">      798:   40:    std::size_t start(const std::string&amp; key) const</span>
+<span style="background:white">        -:   41:    {</span>
+<span style="background:#d8f5d0">      798:   42:        return static_cast&lt;std::size_t&gt;(hashFNV(key) &amp; mask);</span>
+<span style="background:white">        -:   43:    }</span>
+<span style="background:white">        -:   44:</span>
+<span style="background:#d8f5d0">      841:   45:    std::size_t step(const std::string&amp; key) const</span>
+<span style="background:white">        -:   46:    {</span>
+<span style="background:#d8f5d0">      841:   47:        if (!doubleHashing)</span>
+<span style="background:#d8f5d0">      841:   48:            return 1;</span>
+<span style="background:white">        -:   49:</span>
+<span style="background:#ffd9d9">    #####:   50:        return static_cast&lt;std::size_t&gt;(hashPoly(key) &amp; mask) | 1;</span>
+<span style="background:white">        -:   51:    }</span>
+<span style="background:#d8f5d0">       43:   45:    std::size_t step(const std::string&amp; key) const</span>
+<span style="background:white">        -:   46:    {</span>
+<span style="background:#d8f5d0">       43:   47:        if (!doubleHashing)</span>
+<span style="background:#d8f5d0">       43:   48:            return 1;</span>
+<span style="background:white">        -:   49:</span>
+<span style="background:#ffd9d9">    #####:   50:        return static_cast&lt;std::size_t&gt;(hashPoly(key) &amp; mask) | 1;</span>
+<span style="background:white">        -:   51:    }</span>
+<span style="background:#d8f5d0">      798:   45:    std::size_t step(const std::string&amp; key) const</span>
+<span style="background:white">        -:   46:    {</span>
+<span style="background:#d8f5d0">      798:   47:        if (!doubleHashing)</span>
+<span style="background:#d8f5d0">      798:   48:            return 1;</span>
+<span style="background:white">        -:   49:</span>
+<span style="background:#ffd9d9">    #####:   50:        return static_cast&lt;std::size_t&gt;(hashPoly(key) &amp; mask) | 1;</span>
+<span style="background:white">        -:   51:    }</span>
+<span style="background:white">        -:   52:</span>
+<span style="background:white">        -:   53:    // Индекс ячейки с ключом или slots.size(), если ключа нет.</span>
+<span style="background:#d8f5d0">      420:   54:    std::size_t locate(const std::string&amp; key, bool countProbes)</span>
+<span style="background:white">        -:   55:    {</span>
+<span style="background:#d8f5d0">      420:   56:        std::size_t index = start(key);</span>
+<span style="background:#d8f5d0">      420:   57:        const std::size_t delta = step(key);</span>
+<span style="background:white">        -:   58:</span>
+<span style="background:#d8f5d0">      838:   59:        for (std::size_t i = 0; i &lt;= mask; ++i)</span>
+<span style="background:white">        -:   60:        {</span>
+<span style="background:#d8f5d0">      836:   61:            if (countProbes)</span>
+<span style="background:#d8f5d0">      374:   62:                ++probes;</span>
+<span style="background:white">        -:   63:</span>
+<span style="background:#d8f5d0">      836:   64:            const Slot&amp; slot = slots[index];</span>
+<span style="background:white">        -:   65:</span>
+<span style="background:#d8f5d0">      836:   66:            if (slot.state == State::Empty)</span>
+<span style="background:#d8f5d0">      102:   67:                break;</span>
+<span style="background:white">        -:   68:</span>
+<span style="background:#d8f5d0">      734:   69:            if (slot.state == State::Used &amp;&amp; slot.key == key)</span>
+<span style="background:#d8f5d0">      316:   70:                return index;</span>
+<span style="background:white">        -:   71:</span>
+<span style="background:#d8f5d0">      418:   72:            index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:   73:        }</span>
+<span style="background:white">        -:   74:</span>
+<span style="background:#d8f5d0">      104:   75:        return slots.size();</span>
+<span style="background:white">        -:   76:    }</span>
+<span style="background:#d8f5d0">       10:   54:    std::size_t locate(const std::string&amp; key, bool countProbes)</span>
+<span style="background:white">        -:   55:    {</span>
+<span style="background:#d8f5d0">       10:   56:        std::size_t index = start(key);</span>
+<span style="background:#d8f5d0">       10:   57:        const std::size_t delta = step(key);</span>
+<span style="background:white">        -:   58:</span>
+<span style="background:#d8f5d0">       20:   59:        for (std::size_t i = 0; i &lt;= mask; ++i)</span>
+<span style="background:white">        -:   60:        {</span>
+<span style="background:#d8f5d0">       19:   61:            if (countProbes)</span>
+<span style="background:#d8f5d0">       10:   62:                ++probes;</span>
+<span style="background:white">        -:   63:</span>
+<span style="background:#d8f5d0">       19:   64:            const Slot&amp; slot = slots[index];</span>
+<span style="background:white">        -:   65:</span>
+<span style="background:#d8f5d0">       19:   66:            if (slot.state == State::Empty)</span>
+<span style="background:#d8f5d0">        1:   67:                break;</span>
+<span style="background:white">        -:   68:</span>
+<span style="background:#d8f5d0">       18:   69:            if (slot.state == State::Used &amp;&amp; slot.key == key)</span>
+<span style="background:#d8f5d0">        8:   70:                return index;</span>
+<span style="background:white">        -:   71:</span>
+<span style="background:#d8f5d0">       10:   72:            index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:   73:        }</span>
+<span style="background:white">        -:   74:</span>
+<span style="background:#d8f5d0">        2:   75:        return slots.size();</span>
+<span style="background:white">        -:   76:    }</span>
+<span style="background:#d8f5d0">      410:   54:    std::size_t locate(const std::string&amp; key, bool countProbes)</span>
+<span style="background:white">        -:   55:    {</span>
+<span style="background:#d8f5d0">      410:   56:        std::size_t index = start(key);</span>
+<span style="background:#d8f5d0">      410:   57:        const std::size_t delta = step(key);</span>
+<span style="background:white">        -:   58:</span>
+<span style="background:#d8f5d0">      818:   59:        for (std::size_t i = 0; i &lt;= mask; ++i)</span>
+<span style="background:white">        -:   60:        {</span>
+<span style="background:#d8f5d0">      817:   61:            if (countProbes)</span>
+<span style="background:#d8f5d0">      364:   62:                ++probes;</span>
+<span style="background:white">        -:   63:</span>
+<span style="background:#d8f5d0">      817:   64:            const Slot&amp; slot = slots[index];</span>
+<span style="background:white">        -:   65:</span>
+<span style="background:#d8f5d0">      817:   66:            if (slot.state == State::Empty)</span>
+<span style="background:#d8f5d0">      101:   67:                break;</span>
+<span style="background:white">        -:   68:</span>
+<span style="background:#d8f5d0">      716:   69:            if (slot.state == State::Used &amp;&amp; slot.key == key)</span>
+<span style="background:#d8f5d0">      308:   70:                return index;</span>
+<span style="background:white">        -:   71:</span>
+<span style="background:#d8f5d0">      408:   72:            index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:   73:        }</span>
+<span style="background:white">        -:   74:</span>
+<span style="background:#d8f5d0">      102:   75:        return slots.size();</span>
+<span style="background:white">        -:   76:    }</span>
+<span style="background:white">        -:   77:</span>
+<span style="background:white">        -:   78:    // Новый массив ячеек и повторная вставка всех пар.</span>
+<span style="background:#d8f5d0">        7:   79:    void rebuild(std::size_t size)</span>
+<span style="background:white">        -:   80:    {</span>
+<span style="background:#d8f5d0">        7:   81:        std::vector&lt;Slot&gt; old(size);</span>
+<span style="background:#d8f5d0">        7:   82:        old.swap(slots);</span>
+<span style="background:#d8f5d0">        7:   83:        mask = size - 1;</span>
+<span style="background:#d8f5d0">        7:   84:        live = 0;</span>
+<span style="background:#d8f5d0">        7:   85:        tombs = 0;</span>
+<span style="background:#d8f5d0">        7:   86:        ++resizes;</span>
+<span style="background:white">        -:   87:</span>
+<span style="background:#d8f5d0">      263:   88:        for (Slot&amp; slot : old)</span>
+<span style="background:white">        -:   89:        {</span>
+<span style="background:#d8f5d0">      256:   90:            if (slot.state != State::Used)</span>
+<span style="background:#d8f5d0">       80:   91:                continue;</span>
+<span style="background:white">        -:   92:</span>
+<span style="background:#d8f5d0">      176:   93:            std::size_t index = start(slot.key);</span>
+<span style="background:#d8f5d0">      176:   94:            const std::size_t delta = step(slot.key);</span>
+<span style="background:white">        -:   95:</span>
+<span style="background:#d8f5d0">      205:   96:            while (slots[index].state != State::Empty)</span>
+<span style="background:#d8f5d0">      29*:   97:                index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:   98:</span>
+<span style="background:#d8f5d0">      176:   99:            slots[index] = std::move(slot);</span>
+<span style="background:#d8f5d0">      176:  100:            ++live;</span>
+<span style="background:white">        -:  101:        }</span>
+<span style="background:#d8f5d0">        7:  102:    }</span>
+<span style="background:#d8f5d0">        2:   79:    void rebuild(std::size_t size)</span>
+<span style="background:white">        -:   80:    {</span>
+<span style="background:#d8f5d0">        2:   81:        std::vector&lt;Slot&gt; old(size);</span>
+<span style="background:#d8f5d0">        2:   82:        old.swap(slots);</span>
+<span style="background:#d8f5d0">        2:   83:        mask = size - 1;</span>
+<span style="background:#d8f5d0">        2:   84:        live = 0;</span>
+<span style="background:#d8f5d0">        2:   85:        tombs = 0;</span>
+<span style="background:#d8f5d0">        2:   86:        ++resizes;</span>
+<span style="background:white">        -:   87:</span>
+<span style="background:#d8f5d0">       18:   88:        for (Slot&amp; slot : old)</span>
+<span style="background:white">        -:   89:        {</span>
+<span style="background:#d8f5d0">       16:   90:            if (slot.state != State::Used)</span>
+<span style="background:#d8f5d0">        7:   91:                continue;</span>
+<span style="background:white">        -:   92:</span>
+<span style="background:#d8f5d0">        9:   93:            std::size_t index = start(slot.key);</span>
+<span style="background:#d8f5d0">        9:   94:            const std::size_t delta = step(slot.key);</span>
+<span style="background:white">        -:   95:</span>
+<span style="background:#d8f5d0">        9:   96:            while (slots[index].state != State::Empty)</span>
+<span style="background:#ffd9d9">    #####:   97:                index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:   98:</span>
+<span style="background:#d8f5d0">        9:   99:            slots[index] = std::move(slot);</span>
+<span style="background:#d8f5d0">        9:  100:            ++live;</span>
+<span style="background:white">        -:  101:        }</span>
+<span style="background:#d8f5d0">        2:  102:    }</span>
+<span style="background:#d8f5d0">        5:   79:    void rebuild(std::size_t size)</span>
+<span style="background:white">        -:   80:    {</span>
+<span style="background:#d8f5d0">        5:   81:        std::vector&lt;Slot&gt; old(size);</span>
+<span style="background:#d8f5d0">        5:   82:        old.swap(slots);</span>
+<span style="background:#d8f5d0">        5:   83:        mask = size - 1;</span>
+<span style="background:#d8f5d0">        5:   84:        live = 0;</span>
+<span style="background:#d8f5d0">        5:   85:        tombs = 0;</span>
+<span style="background:#d8f5d0">        5:   86:        ++resizes;</span>
+<span style="background:white">        -:   87:</span>
+<span style="background:#d8f5d0">      245:   88:        for (Slot&amp; slot : old)</span>
+<span style="background:white">        -:   89:        {</span>
+<span style="background:#d8f5d0">      240:   90:            if (slot.state != State::Used)</span>
+<span style="background:#d8f5d0">       73:   91:                continue;</span>
+<span style="background:white">        -:   92:</span>
+<span style="background:#d8f5d0">      167:   93:            std::size_t index = start(slot.key);</span>
+<span style="background:#d8f5d0">      167:   94:            const std::size_t delta = step(slot.key);</span>
+<span style="background:white">        -:   95:</span>
+<span style="background:#d8f5d0">      196:   96:            while (slots[index].state != State::Empty)</span>
+<span style="background:#d8f5d0">       29:   97:                index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:   98:</span>
+<span style="background:#d8f5d0">      167:   99:            slots[index] = std::move(slot);</span>
+<span style="background:#d8f5d0">      167:  100:            ++live;</span>
+<span style="background:white">        -:  101:        }</span>
+<span style="background:#d8f5d0">        5:  102:    }</span>
+<span style="background:white">        -:  103:</span>
+<span style="background:#d8f5d0">      140:  104:    void rebuildIfNeeded()</span>
+<span style="background:white">        -:  105:    {</span>
+<span style="background:#d8f5d0">      140:  106:        const double size = static_cast&lt;double&gt;(slots.size());</span>
+<span style="background:white">        -:  107:</span>
+<span style="background:#d8f5d0">      140:  108:        if (static_cast&lt;double&gt;(live + tombs) &lt;= maxLoad * size)</span>
+<span style="background:#d8f5d0">      135:  109:            return;</span>
+<span style="background:white">        -:  110:</span>
+<span style="background:#d8f5d0">        5:  111:        if (static_cast&lt;double&gt;(live) &gt; maxLoad / 2 * size)</span>
+<span style="background:#d8f5d0">       3*:  112:            rebuild(slots.size() * 2);</span>
+<span style="background:white">        -:  113:        else</span>
+<span style="background:#d8f5d0">        2:  114:            rebuild(slots.size()); // много надгробий — достаточно их вычистить</span>
+<span style="background:white">        -:  115:    }</span>
+<span style="background:#d8f5d0">       21:  104:    void rebuildIfNeeded()</span>
+<span style="background:white">        -:  105:    {</span>
+<span style="background:#d8f5d0">       21:  106:        const double size = static_cast&lt;double&gt;(slots.size());</span>
+<span style="background:white">        -:  107:</span>
+<span style="background:#d8f5d0">       21:  108:        if (static_cast&lt;double&gt;(live + tombs) &lt;= maxLoad * size)</span>
+<span style="background:#d8f5d0">       20:  109:            return;</span>
+<span style="background:white">        -:  110:</span>
+<span style="background:#d8f5d0">        1:  111:        if (static_cast&lt;double&gt;(live) &gt; maxLoad / 2 * size)</span>
+<span style="background:#ffd9d9">    #####:  112:            rebuild(slots.size() * 2);</span>
+<span style="background:white">        -:  113:        else</span>
+<span style="background:#d8f5d0">        1:  114:            rebuild(slots.size()); // много надгробий — достаточно их вычистить</span>
+<span style="background:white">        -:  115:    }</span>
+<span style="background:#d8f5d0">      119:  104:    void rebuildIfNeeded()</span>
+<span style="background:white">        -:  105:    {</span>
+<span style="background:#d8f5d0">      119:  106:        const double size = static_cast&lt;double&gt;(slots.size());</span>
+<span style="background:white">        -:  107:</span>
+<span style="background:#d8f5d0">      119:  108:        if (static_cast&lt;double&gt;(live + tombs) &lt;= maxLoad * size)</span>
+<span style="background:#d8f5d0">      115:  109:            return;</span>
+<span style="background:white">        -:  110:</span>
+<span style="background:#d8f5d0">        4:  111:        if (static_cast&lt;double&gt;(live) &gt; maxLoad / 2 * size)</span>
+<span style="background:#d8f5d0">        3:  112:            rebuild(slots.size() * 2);</span>
+<span style="background:white">        -:  113:        else</span>
+<span style="background:#d8f5d0">        1:  114:            rebuild(slots.size()); // много надгробий — достаточно их вычистить</span>
+<span style="background:white">        -:  115:    }</span>
+<span style="background:white">        -:  116:</span>
+<span style="background:white">        -:  117:public:</span>
+<span style="background:#d8f5d0">        5:  118:    std::vector&lt;std::pair&lt;std::string,V&gt;&gt; entries() const {</span>
+<span style="background:#d8f5d0">        5:  119:        std::vector&lt;std::pair&lt;std::string,V&gt;&gt; result;</span>
+<span style="background:#d8f5d0">      325:  120:        for (const auto&amp; slot : slots) if (slot.state == State::Used) result.emplace_back(slot.key, slot.value);</span>
+<span style="background:#d8f5d0">        5:  121:        return result;</span>
+<span style="background:#ffd9d9">    =====:  122:    }</span>
+<span style="background:#d8f5d0">        1:  118:    std::vector&lt;std::pair&lt;std::string,V&gt;&gt; entries() const {</span>
+<span style="background:#d8f5d0">        1:  119:        std::vector&lt;std::pair&lt;std::string,V&gt;&gt; result;</span>
+<span style="background:#d8f5d0">      257:  120:        for (const auto&amp; slot : slots) if (slot.state == State::Used) result.emplace_back(slot.key, slot.value);</span>
+<span style="background:#d8f5d0">        1:  121:        return result;</span>
+<span style="background:#ffd9d9">    =====:  122:    }</span>
+<span style="background:#d8f5d0">        4:  118:    std::vector&lt;std::pair&lt;std::string,V&gt;&gt; entries() const {</span>
+<span style="background:#d8f5d0">        4:  119:        std::vector&lt;std::pair&lt;std::string,V&gt;&gt; result;</span>
+<span style="background:#d8f5d0">       68:  120:        for (const auto&amp; slot : slots) if (slot.state == State::Used) result.emplace_back(slot.key, slot.value);</span>
+<span style="background:#d8f5d0">        4:  121:        return result;</span>
+<span style="background:#ffd9d9">    =====:  122:    }</span>
+<span style="background:white">        -:  123:    std::size_t collisions = 0; // новые ключи, попавшие не в свою первую ячейку</span>
+<span style="background:white">        -:  124:    std::size_t resizes = 0;    // перестроения таблицы</span>
+<span style="background:white">        -:  125:    std::size_t probes = 0;     // просмотренные ячейки во всех вызовах find</span>
+<span style="background:white">        -:  126:</span>
+<span style="background:white">        -:  127:    // capacity округляется вверх до степени двойки.</span>
+<span style="background:#d8f5d0">        7:  128:    explicit OpenTable(bool doubleHashing, std::size_t capacity = 16,</span>
+<span style="background:white">        -:  129:                       double maxLoad = 0.7)</span>
+<span style="background:#d8f5d0">        7:  130:        : doubleHashing(doubleHashing), maxLoad(maxLoad)</span>
+<span style="background:white">        -:  131:    {</span>
+<span style="background:#d8f5d0">        7:  132:        std::size_t size = 8;</span>
+<span style="background:white">        -:  133:</span>
+<span style="background:#d8f5d0">       11:  134:        while (size &lt; capacity)</span>
+<span style="background:#d8f5d0">        4:  135:            size &lt;&lt;= 1;</span>
+<span style="background:white">        -:  136:</span>
+<span style="background:#d8f5d0">        7:  137:        slots.resize(size);</span>
+<span style="background:#d8f5d0">        7:  138:        mask = size - 1;</span>
+<span style="background:#d8f5d0">        7:  139:    }</span>
+<span style="background:#d8f5d0">        4:  128:    explicit OpenTable(bool doubleHashing, std::size_t capacity = 16,</span>
+<span style="background:white">        -:  129:                       double maxLoad = 0.7)</span>
+<span style="background:#d8f5d0">        4:  130:        : doubleHashing(doubleHashing), maxLoad(maxLoad)</span>
+<span style="background:white">        -:  131:    {</span>
+<span style="background:#d8f5d0">        4:  132:        std::size_t size = 8;</span>
+<span style="background:white">        -:  133:</span>
+<span style="background:#d8f5d0">        6:  134:        while (size &lt; capacity)</span>
+<span style="background:#d8f5d0">        2:  135:            size &lt;&lt;= 1;</span>
+<span style="background:white">        -:  136:</span>
+<span style="background:#d8f5d0">        4:  137:        slots.resize(size);</span>
+<span style="background:#d8f5d0">        4:  138:        mask = size - 1;</span>
+<span style="background:#d8f5d0">        4:  139:    }</span>
+<span style="background:#d8f5d0">        3:  128:    explicit OpenTable(bool doubleHashing, std::size_t capacity = 16,</span>
+<span style="background:white">        -:  129:                       double maxLoad = 0.7)</span>
+<span style="background:#d8f5d0">        3:  130:        : doubleHashing(doubleHashing), maxLoad(maxLoad)</span>
+<span style="background:white">        -:  131:    {</span>
+<span style="background:#d8f5d0">        3:  132:        std::size_t size = 8;</span>
+<span style="background:white">        -:  133:</span>
+<span style="background:#d8f5d0">        5:  134:        while (size &lt; capacity)</span>
+<span style="background:#d8f5d0">        2:  135:            size &lt;&lt;= 1;</span>
+<span style="background:white">        -:  136:</span>
+<span style="background:#d8f5d0">        3:  137:        slots.resize(size);</span>
+<span style="background:#d8f5d0">        3:  138:        mask = size - 1;</span>
+<span style="background:#d8f5d0">        3:  139:    }</span>
+<span style="background:white">        -:  140:</span>
+<span style="background:white">        -:  141:    // Добавляет пару или обновляет значение существующего ключа.</span>
+<span style="background:#d8f5d0">      245:  142:    void put(const std::string&amp; key, const V&amp; value)</span>
+<span style="background:white">        -:  143:    {</span>
+<span style="background:#d8f5d0">      245:  144:        const std::size_t first = start(key);</span>
+<span style="background:#d8f5d0">      245:  145:        const std::size_t delta = step(key);</span>
+<span style="background:#d8f5d0">      245:  146:        std::size_t index = first;</span>
+<span style="background:#d8f5d0">      245:  147:        std::size_t deleted = slots.size(); // первое «надгробие» на пути проб</span>
+<span style="background:white">        -:  148:</span>
+<span style="background:#d8f5d0">      563:  149:        for (std::size_t i = 0; i &lt;= mask; ++i)</span>
+<span style="background:white">        -:  150:        {</span>
+<span style="background:#d8f5d0">      559:  151:            Slot&amp; slot = slots[index];</span>
+<span style="background:white">        -:  152:</span>
+<span style="background:#d8f5d0">      559:  153:            if (slot.state == State::Used)</span>
+<span style="background:white">        -:  154:            {</span>
+<span style="background:#d8f5d0">      417:  155:                if (slot.key == key)</span>
+<span style="background:white">        -:  156:                {</span>
+<span style="background:#d8f5d0">      101:  157:                    slot.value = value;</span>
+<span style="background:#d8f5d0">      101:  158:                    return;</span>
+<span style="background:white">        -:  159:                }</span>
+<span style="background:white">        -:  160:            }</span>
+<span style="background:#d8f5d0">      142:  161:            else if (slot.state == State::Deleted)</span>
+<span style="background:white">        -:  162:            {</span>
+<span style="background:#d8f5d0">        2:  163:                if (deleted == slots.size())</span>
+<span style="background:#d8f5d0">        2:  164:                    deleted = index;</span>
+<span style="background:white">        -:  165:            }</span>
+<span style="background:white">        -:  166:            else</span>
+<span style="background:white">        -:  167:            {</span>
+<span style="background:white">        -:  168:                // Ключа в таблице нет: вставляем, предпочтительно на «надгробие».</span>
+<span style="background:#d8f5d0">      140:  169:                std::size_t target = index;</span>
+<span style="background:white">        -:  170:</span>
+<span style="background:#d8f5d0">      140:  171:                if (deleted != slots.size())</span>
+<span style="background:white">        -:  172:                {</span>
+<span style="background:#ffd9d9">    #####:  173:                    target = deleted;</span>
+<span style="background:#ffd9d9">    #####:  174:                    --tombs;</span>
+<span style="background:white">        -:  175:                }</span>
+<span style="background:white">        -:  176:</span>
+<span style="background:#d8f5d0">      140:  177:                slots[target].state = State::Used;</span>
+<span style="background:#d8f5d0">      140:  178:                slots[target].key = key;</span>
+<span style="background:#d8f5d0">      140:  179:                slots[target].value = value;</span>
+<span style="background:#d8f5d0">      140:  180:                ++live;</span>
+<span style="background:white">        -:  181:</span>
+<span style="background:#d8f5d0">      140:  182:                if (target != first)</span>
+<span style="background:#d8f5d0">       61:  183:                    ++collisions;</span>
+<span style="background:white">        -:  184:</span>
+<span style="background:#d8f5d0">      140:  185:                rebuildIfNeeded();</span>
+<span style="background:#d8f5d0">      140:  186:                return;</span>
+<span style="background:white">        -:  187:            }</span>
+<span style="background:white">        -:  188:</span>
+<span style="background:#d8f5d0">      318:  189:            index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:  190:        }</span>
+<span style="background:white">        -:  191:</span>
+<span style="background:white">        -:  192:        // Пустых ячеек не осталось (возможно только при maxLoad около 1).</span>
+<span style="background:#d8f5d0">        4:  193:        if (deleted != slots.size())</span>
+<span style="background:white">        -:  194:        {</span>
+<span style="background:#d8f5d0">        2:  195:            slots[deleted].state = State::Used;</span>
+<span style="background:#d8f5d0">        2:  196:            slots[deleted].key = key;</span>
+<span style="background:#d8f5d0">        2:  197:            slots[deleted].value = value;</span>
+<span style="background:#d8f5d0">        2:  198:            --tombs;</span>
+<span style="background:#d8f5d0">        2:  199:            ++live;</span>
+<span style="background:#d8f5d0">        2:  200:            return;</span>
+<span style="background:white">        -:  201:        }</span>
+<span style="background:white">        -:  202:</span>
+<span style="background:#d8f5d0">        2:  203:        rebuild(slots.size() * 2);</span>
+<span style="background:#d8f5d0">        2:  204:        put(key, value);</span>
+<span style="background:white">        -:  205:    }</span>
+<span style="background:#d8f5d0">       24:  142:    void put(const std::string&amp; key, const V&amp; value)</span>
+<span style="background:white">        -:  143:    {</span>
+<span style="background:#d8f5d0">       24:  144:        const std::size_t first = start(key);</span>
+<span style="background:#d8f5d0">       24:  145:        const std::size_t delta = step(key);</span>
+<span style="background:#d8f5d0">       24:  146:        std::size_t index = first;</span>
+<span style="background:#d8f5d0">       24:  147:        std::size_t deleted = slots.size(); // первое «надгробие» на пути проб</span>
+<span style="background:white">        -:  148:</span>
+<span style="background:#d8f5d0">       51:  149:        for (std::size_t i = 0; i &lt;= mask; ++i)</span>
+<span style="background:white">        -:  150:        {</span>
+<span style="background:#d8f5d0">       49:  151:            Slot&amp; slot = slots[index];</span>
+<span style="background:white">        -:  152:</span>
+<span style="background:#d8f5d0">       49:  153:            if (slot.state == State::Used)</span>
+<span style="background:white">        -:  154:            {</span>
+<span style="background:#d8f5d0">       27:  155:                if (slot.key == key)</span>
+<span style="background:white">        -:  156:                {</span>
+<span style="background:#d8f5d0">        1:  157:                    slot.value = value;</span>
+<span style="background:#d8f5d0">        1:  158:                    return;</span>
+<span style="background:white">        -:  159:                }</span>
+<span style="background:white">        -:  160:            }</span>
+<span style="background:#d8f5d0">       22:  161:            else if (slot.state == State::Deleted)</span>
+<span style="background:white">        -:  162:            {</span>
+<span style="background:#d8f5d0">        1:  163:                if (deleted == slots.size())</span>
+<span style="background:#d8f5d0">        1:  164:                    deleted = index;</span>
+<span style="background:white">        -:  165:            }</span>
+<span style="background:white">        -:  166:            else</span>
+<span style="background:white">        -:  167:            {</span>
+<span style="background:white">        -:  168:                // Ключа в таблице нет: вставляем, предпочтительно на «надгробие».</span>
+<span style="background:#d8f5d0">       21:  169:                std::size_t target = index;</span>
+<span style="background:white">        -:  170:</span>
+<span style="background:#d8f5d0">       21:  171:                if (deleted != slots.size())</span>
+<span style="background:white">        -:  172:                {</span>
+<span style="background:#ffd9d9">    #####:  173:                    target = deleted;</span>
+<span style="background:#ffd9d9">    #####:  174:                    --tombs;</span>
+<span style="background:white">        -:  175:                }</span>
+<span style="background:white">        -:  176:</span>
+<span style="background:#d8f5d0">       21:  177:                slots[target].state = State::Used;</span>
+<span style="background:#d8f5d0">       21:  178:                slots[target].key = key;</span>
+<span style="background:#d8f5d0">       21:  179:                slots[target].value = value;</span>
+<span style="background:#d8f5d0">       21:  180:                ++live;</span>
+<span style="background:white">        -:  181:</span>
+<span style="background:#d8f5d0">       21:  182:                if (target != first)</span>
+<span style="background:#d8f5d0">        6:  183:                    ++collisions;</span>
+<span style="background:white">        -:  184:</span>
+<span style="background:#d8f5d0">       21:  185:                rebuildIfNeeded();</span>
+<span style="background:#d8f5d0">       21:  186:                return;</span>
+<span style="background:white">        -:  187:            }</span>
+<span style="background:white">        -:  188:</span>
+<span style="background:#d8f5d0">       27:  189:            index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:  190:        }</span>
+<span style="background:white">        -:  191:</span>
+<span style="background:white">        -:  192:        // Пустых ячеек не осталось (возможно только при maxLoad около 1).</span>
+<span style="background:#d8f5d0">        2:  193:        if (deleted != slots.size())</span>
+<span style="background:white">        -:  194:        {</span>
+<span style="background:#d8f5d0">        1:  195:            slots[deleted].state = State::Used;</span>
+<span style="background:#d8f5d0">        1:  196:            slots[deleted].key = key;</span>
+<span style="background:#d8f5d0">        1:  197:            slots[deleted].value = value;</span>
+<span style="background:#d8f5d0">        1:  198:            --tombs;</span>
+<span style="background:#d8f5d0">        1:  199:            ++live;</span>
+<span style="background:#d8f5d0">        1:  200:            return;</span>
+<span style="background:white">        -:  201:        }</span>
+<span style="background:white">        -:  202:</span>
+<span style="background:#d8f5d0">        1:  203:        rebuild(slots.size() * 2);</span>
+<span style="background:#d8f5d0">        1:  204:        put(key, value);</span>
+<span style="background:white">        -:  205:    }</span>
+<span style="background:#d8f5d0">      221:  142:    void put(const std::string&amp; key, const V&amp; value)</span>
+<span style="background:white">        -:  143:    {</span>
+<span style="background:#d8f5d0">      221:  144:        const std::size_t first = start(key);</span>
+<span style="background:#d8f5d0">      221:  145:        const std::size_t delta = step(key);</span>
+<span style="background:#d8f5d0">      221:  146:        std::size_t index = first;</span>
+<span style="background:#d8f5d0">      221:  147:        std::size_t deleted = slots.size(); // первое «надгробие» на пути проб</span>
+<span style="background:white">        -:  148:</span>
+<span style="background:#d8f5d0">      512:  149:        for (std::size_t i = 0; i &lt;= mask; ++i)</span>
+<span style="background:white">        -:  150:        {</span>
+<span style="background:#d8f5d0">      510:  151:            Slot&amp; slot = slots[index];</span>
+<span style="background:white">        -:  152:</span>
+<span style="background:#d8f5d0">      510:  153:            if (slot.state == State::Used)</span>
+<span style="background:white">        -:  154:            {</span>
+<span style="background:#d8f5d0">      390:  155:                if (slot.key == key)</span>
+<span style="background:white">        -:  156:                {</span>
+<span style="background:#d8f5d0">      100:  157:                    slot.value = value;</span>
+<span style="background:#d8f5d0">      100:  158:                    return;</span>
+<span style="background:white">        -:  159:                }</span>
+<span style="background:white">        -:  160:            }</span>
+<span style="background:#d8f5d0">      120:  161:            else if (slot.state == State::Deleted)</span>
+<span style="background:white">        -:  162:            {</span>
+<span style="background:#d8f5d0">        1:  163:                if (deleted == slots.size())</span>
+<span style="background:#d8f5d0">        1:  164:                    deleted = index;</span>
+<span style="background:white">        -:  165:            }</span>
+<span style="background:white">        -:  166:            else</span>
+<span style="background:white">        -:  167:            {</span>
+<span style="background:white">        -:  168:                // Ключа в таблице нет: вставляем, предпочтительно на «надгробие».</span>
+<span style="background:#d8f5d0">      119:  169:                std::size_t target = index;</span>
+<span style="background:white">        -:  170:</span>
+<span style="background:#d8f5d0">      119:  171:                if (deleted != slots.size())</span>
+<span style="background:white">        -:  172:                {</span>
+<span style="background:#ffd9d9">    #####:  173:                    target = deleted;</span>
+<span style="background:#ffd9d9">    #####:  174:                    --tombs;</span>
+<span style="background:white">        -:  175:                }</span>
+<span style="background:white">        -:  176:</span>
+<span style="background:#d8f5d0">      119:  177:                slots[target].state = State::Used;</span>
+<span style="background:#d8f5d0">      119:  178:                slots[target].key = key;</span>
+<span style="background:#d8f5d0">      119:  179:                slots[target].value = value;</span>
+<span style="background:#d8f5d0">      119:  180:                ++live;</span>
+<span style="background:white">        -:  181:</span>
+<span style="background:#d8f5d0">      119:  182:                if (target != first)</span>
+<span style="background:#d8f5d0">       55:  183:                    ++collisions;</span>
+<span style="background:white">        -:  184:</span>
+<span style="background:#d8f5d0">      119:  185:                rebuildIfNeeded();</span>
+<span style="background:#d8f5d0">      119:  186:                return;</span>
+<span style="background:white">        -:  187:            }</span>
+<span style="background:white">        -:  188:</span>
+<span style="background:#d8f5d0">      291:  189:            index = (index + delta) &amp; mask;</span>
+<span style="background:white">        -:  190:        }</span>
+<span style="background:white">        -:  191:</span>
+<span style="background:white">        -:  192:        // Пустых ячеек не осталось (возможно только при maxLoad около 1).</span>
+<span style="background:#d8f5d0">        2:  193:        if (deleted != slots.size())</span>
+<span style="background:white">        -:  194:        {</span>
+<span style="background:#d8f5d0">        1:  195:            slots[deleted].state = State::Used;</span>
+<span style="background:#d8f5d0">        1:  196:            slots[deleted].key = key;</span>
+<span style="background:#d8f5d0">        1:  197:            slots[deleted].value = value;</span>
+<span style="background:#d8f5d0">        1:  198:            --tombs;</span>
+<span style="background:#d8f5d0">        1:  199:            ++live;</span>
+<span style="background:#d8f5d0">        1:  200:            return;</span>
+<span style="background:white">        -:  201:        }</span>
+<span style="background:white">        -:  202:</span>
+<span style="background:#d8f5d0">        1:  203:        rebuild(slots.size() * 2);</span>
+<span style="background:#d8f5d0">        1:  204:        put(key, value);</span>
+<span style="background:white">        -:  205:    }</span>
+<span style="background:white">        -:  206:</span>
+<span style="background:white">        -:  207:    // Возвращает указатель на значение или nullptr, если ключа нет.</span>
+<span style="background:#d8f5d0">      207:  208:    V* find(const std::string&amp; key)</span>
+<span style="background:white">        -:  209:    {</span>
+<span style="background:#d8f5d0">      207:  210:        const std::size_t index = locate(key, true);</span>
+<span style="background:#d8f5d0">      207:  211:        return index == slots.size() ? nullptr : &amp;slots[index].value;</span>
+<span style="background:white">        -:  212:    }</span>
+<span style="background:#d8f5d0">        3:  208:    V* find(const std::string&amp; key)</span>
+<span style="background:white">        -:  209:    {</span>
+<span style="background:#d8f5d0">        3:  210:        const std::size_t index = locate(key, true);</span>
+<span style="background:#d8f5d0">        3:  211:        return index == slots.size() ? nullptr : &amp;slots[index].value;</span>
+<span style="background:white">        -:  212:    }</span>
+<span style="background:#d8f5d0">      204:  208:    V* find(const std::string&amp; key)</span>
+<span style="background:white">        -:  209:    {</span>
+<span style="background:#d8f5d0">      204:  210:        const std::size_t index = locate(key, true);</span>
+<span style="background:#d8f5d0">      204:  211:        return index == slots.size() ? nullptr : &amp;slots[index].value;</span>
+<span style="background:white">        -:  212:    }</span>
+<span style="background:white">        -:  213:</span>
+<span style="background:#d8f5d0">      104:  214:    bool contains(const std::string&amp; key)</span>
+<span style="background:white">        -:  215:    {</span>
+<span style="background:#d8f5d0">      104:  216:        return find(key) != nullptr;</span>
+<span style="background:white">        -:  217:    }</span>
+<span style="background:#d8f5d0">        1:  214:    bool contains(const std::string&amp; key)</span>
+<span style="background:white">        -:  215:    {</span>
+<span style="background:#d8f5d0">        1:  216:        return find(key) != nullptr;</span>
+<span style="background:white">        -:  217:    }</span>
+<span style="background:#d8f5d0">      103:  214:    bool contains(const std::string&amp; key)</span>
+<span style="background:white">        -:  215:    {</span>
+<span style="background:#d8f5d0">      103:  216:        return find(key) != nullptr;</span>
+<span style="background:white">        -:  217:    }</span>
+<span style="background:white">        -:  218:</span>
+<span style="background:white">        -:  219:    // Удаляет ключ; возвращает true, если он был в таблице.</span>
+<span style="background:#d8f5d0">      213:  220:    bool erase(const std::string&amp; key)</span>
+<span style="background:white">        -:  221:    {</span>
+<span style="background:#d8f5d0">      213:  222:        const std::size_t index = locate(key, false);</span>
+<span style="background:white">        -:  223:</span>
+<span style="background:#d8f5d0">      213:  224:        if (index == slots.size())</span>
+<span style="background:#d8f5d0">      101:  225:            return false;</span>
+<span style="background:white">        -:  226:</span>
+<span style="background:#d8f5d0">      112:  227:        slots[index] = Slot();</span>
+<span style="background:#d8f5d0">      112:  228:        slots[index].state = State::Deleted;</span>
+<span style="background:#d8f5d0">      112:  229:        --live;</span>
+<span style="background:#d8f5d0">      112:  230:        ++tombs;</span>
+<span style="background:#d8f5d0">      112:  231:        return true;</span>
+<span style="background:white">        -:  232:    }</span>
+<span style="background:#d8f5d0">        7:  220:    bool erase(const std::string&amp; key)</span>
+<span style="background:white">        -:  221:    {</span>
+<span style="background:#d8f5d0">        7:  222:        const std::size_t index = locate(key, false);</span>
+<span style="background:white">        -:  223:</span>
+<span style="background:#d8f5d0">        7:  224:        if (index == slots.size())</span>
+<span style="background:#d8f5d0">        1:  225:            return false;</span>
+<span style="background:white">        -:  226:</span>
+<span style="background:#d8f5d0">        6:  227:        slots[index] = Slot();</span>
+<span style="background:#d8f5d0">        6:  228:        slots[index].state = State::Deleted;</span>
+<span style="background:#d8f5d0">        6:  229:        --live;</span>
+<span style="background:#d8f5d0">        6:  230:        ++tombs;</span>
+<span style="background:#d8f5d0">        6:  231:        return true;</span>
+<span style="background:white">        -:  232:    }</span>
+<span style="background:#d8f5d0">      206:  220:    bool erase(const std::string&amp; key)</span>
+<span style="background:white">        -:  221:    {</span>
+<span style="background:#d8f5d0">      206:  222:        const std::size_t index = locate(key, false);</span>
+<span style="background:white">        -:  223:</span>
+<span style="background:#d8f5d0">      206:  224:        if (index == slots.size())</span>
+<span style="background:#d8f5d0">      100:  225:            return false;</span>
+<span style="background:white">        -:  226:</span>
+<span style="background:#d8f5d0">      106:  227:        slots[index] = Slot();</span>
+<span style="background:#d8f5d0">      106:  228:        slots[index].state = State::Deleted;</span>
+<span style="background:#d8f5d0">      106:  229:        --live;</span>
+<span style="background:#d8f5d0">      106:  230:        ++tombs;</span>
+<span style="background:#d8f5d0">      106:  231:        return true;</span>
+<span style="background:white">        -:  232:    }</span>
+<span style="background:white">        -:  233:</span>
+<span style="background:#d8f5d0">        5:  234:    std::size_t size() const</span>
+<span style="background:white">        -:  235:    {</span>
+<span style="background:#d8f5d0">        5:  236:        return live;</span>
+<span style="background:white">        -:  237:    }</span>
+<span style="background:#d8f5d0">        2:  234:    std::size_t size() const</span>
+<span style="background:white">        -:  235:    {</span>
+<span style="background:#d8f5d0">        2:  236:        return live;</span>
+<span style="background:white">        -:  237:    }</span>
+<span style="background:#d8f5d0">        3:  234:    std::size_t size() const</span>
+<span style="background:white">        -:  235:    {</span>
+<span style="background:#d8f5d0">        3:  236:        return live;</span>
+<span style="background:white">        -:  237:    }</span>
+<span style="background:white">        -:  238:</span>
+<span style="background:#d8f5d0">        3:  239:    std::size_t capacity() const</span>
+<span style="background:white">        -:  240:    {</span>
+<span style="background:#d8f5d0">        3:  241:        return slots.size();</span>
+<span style="background:white">        -:  242:    }</span>
+<span style="background:#d8f5d0">        1:  239:    std::size_t capacity() const</span>
+<span style="background:white">        -:  240:    {</span>
+<span style="background:#d8f5d0">        1:  241:        return slots.size();</span>
+<span style="background:white">        -:  242:    }</span>
+<span style="background:#d8f5d0">        2:  239:    std::size_t capacity() const</span>
+<span style="background:white">        -:  240:    {</span>
+<span style="background:#d8f5d0">        2:  241:        return slots.size();</span>
+<span style="background:white">        -:  242:    }</span>
+<span style="background:white">        -:  243:</span>
+<span style="background:#d8f5d0">        2:  244:    double loadFactor() const</span>
+<span style="background:white">        -:  245:    {</span>
+<span style="background:#d8f5d0">        2:  246:        return static_cast&lt;double&gt;(live) / static_cast&lt;double&gt;(slots.size());</span>
+<span style="background:white">        -:  247:    }</span>
+<span style="background:white">        -:  248:};</span>
+<span style="background:white">        -:  249:</span>
+<span style="background:white">        -:  250:#endif</span></pre>

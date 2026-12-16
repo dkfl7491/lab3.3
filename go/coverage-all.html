@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>ds: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">lab3/ds/array.go (100.0%)</option>
+				
+				<option value="file1">lab3/ds/binary.go (100.0%)</option>
+				
+				<option value="file2">lab3/ds/bst.go (100.0%)</option>
+				
+				<option value="file3">lab3/ds/chaintable.go (100.0%)</option>
+				
+				<option value="file4">lab3/ds/doublylist.go (97.0%)</option>
+				
+				<option value="file5">lab3/ds/fulltree.go (100.0%)</option>
+				
+				<option value="file6">lab3/ds/hash.go (100.0%)</option>
+				
+				<option value="file7">lab3/ds/objectio.go (100.0%)</option>
+				
+				<option value="file8">lab3/ds/open.go (100.0%)</option>
+				
+				<option value="file9">lab3/ds/queue.go (100.0%)</option>
+				
+				<option value="file10">lab3/ds/serialization.go (100.0%)</option>
+				
+				<option value="file11">lab3/ds/set.go (100.0%)</option>
+				
+				<option value="file12">lab3/ds/singlylist.go (100.0%)</option>
+				
+				<option value="file13">lab3/ds/stack.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">// Пакет ds — структуры данных из лабораторной работы №1 (порт с C++ на Go)
+// и структуры, построенные на их основе в лабораторной работе №2.
+package ds
+
+import "errors"
+
+// ErrIndex — индекс вне границ массива.
+var ErrIndex = errors.New("invalid array index")
+
+// Array — динамический массив (АТД «Массив»).
+type Array[T any] struct {
+        data []T
+}
+
+// Push добавляет элемент в конец массива.
+func (a *Array[T]) Push(v T) {
+        <span class="cov8" title="1">a.data = append(a.data, v)
+</span>}
+
+// Insert вставляет элемент по индексу (0 &lt;= i &lt;= Len).
+func (a *Array[T]) Insert(i int, v T) error {
+        <span class="cov8" title="1">if i &lt; 0 || i &gt; len(a.data) </span>{
+                <span class="cov8" title="1">return ErrIndex
+</span>        }
+        <span class="cov8" title="1">var zero T
+        a.data = append(a.data, zero)
+        copy(a.data[i+1:], a.data[i:])
+        a.data[i] = v
+        return nil</span>
+}
+
+// Get возвращает элемент по индексу.
+func (a *Array[T]) Get(i int) (T, error) {
+        <span class="cov8" title="1">if i &lt; 0 || i &gt;= len(a.data) </span>{
+                <span class="cov8" title="1">var zero T
+                return zero, ErrIndex
+</span>        }
+        <span class="cov8" title="1">return a.data[i], nil</span>
+}
+
+// Set заменяет элемент по индексу.
+func (a *Array[T]) Set(i int, v T) error {
+        <span class="cov8" title="1">if i &lt; 0 || i &gt;= len(a.data) </span>{
+                <span class="cov8" title="1">return ErrIndex
+</span>        }
+        <span class="cov8" title="1">a.data[i] = v
+        return nil</span>
+}
+
+// Remove удаляет элемент по индексу.
+func (a *Array[T]) Remove(i int) error {
+        <span class="cov8" title="1">if i &lt; 0 || i &gt;= len(a.data) </span>{
+                <span class="cov8" title="1">return ErrIndex
+</span>        }
+        <span class="cov8" title="1">copy(a.data[i:], a.data[i+1:])
+        var zero T
+        a.data[len(a.data)-1] = zero
+        a.data = a.data[:len(a.data)-1]
+        return nil</span>
+}
+
+// Len возвращает количество элементов.
+func (a *Array[T]) Len() int {
+        <span class="cov8" title="1">return len(a.data)
+</span>}
+
+// Values возвращает копию всех элементов.
+func (a *Array[T]) Values() []T {
+        <span class="cov8" title="1">return append([]T(nil), a.data...)
+</span>}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package ds
+
+import (
+        "encoding/gob"
+        "io"
+)
+
+// SaveBinary and LoadBinary preserve the logical sequence in Go's binary gob format.
+func SaveBinary(w io.Writer, values []string) error { <span class="cov8" title="1">return gob.NewEncoder(w).Encode(values) }</span>
+func LoadBinary(r io.Reader) ([]string, error) {
+        <span class="cov8" title="1">var v []string
+        err := gob.NewDecoder(r).Decode(&amp;v)
+        return v, err
+</span>}
+func SaveBinaryObject(w io.Writer, values []string) error { <span class="cov8" title="1">return SaveBinary(w, values) }</span>
+func LoadBinaryObject(r io.Reader, insert func(string)) error {
+        <span class="cov8" title="1">v, e := LoadBinary(r)
+        if e != nil </span>{
+                <span class="cov8" title="1">return e
+</span>        }
+        <span class="cov8" title="1">for _, x := range v </span>{
+                <span class="cov8" title="1">insert(x)
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+type OpenSnapshot[V any] struct {
+        Capacity int
+        Double   bool
+        MaxLoad  float64
+        Entries  []Entry[V]
+}
+
+func (t *OpenTable[V]) Snapshot() OpenSnapshot[V] {
+        <span class="cov8" title="1">s := OpenSnapshot[V]{Capacity: len(t.slots), Double: t.double, MaxLoad: t.maxLoad}
+        t.Each(func(k string, v V) </span>{ <span class="cov8" title="1">s.Entries = append(s.Entries, Entry[V]{k, v}) }</span>)
+        <span class="cov8" title="1">return s</span>
+}
+func SaveBinaryTable[V any](w io.Writer, t *OpenTable[V]) error {
+        <span class="cov8" title="1">return gob.NewEncoder(w).Encode(t.Snapshot())
+</span>}
+func LoadBinaryTable[V any](r io.Reader) (*OpenTable[V], error) {
+        <span class="cov8" title="1">var s OpenSnapshot[V]
+        if e := gob.NewDecoder(r).Decode(&amp;s); e != nil </span>{
+                <span class="cov8" title="1">return nil, e
+</span>        }
+        <span class="cov8" title="1">return restoreOpen(s)</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package ds
+
+// BSTNode — узел бинарного дерева поиска (устроен так же, как узел
+// дерева из ЛР1: значение + левый и правый потомок).
+type BSTNode struct {
+        Value       int
+        Left, Right *BSTNode
+}
+
+// BST — бинарное дерево поиска для целых чисел без балансировки.
+type BST struct {
+        root *BSTNode
+}
+
+// Insert добавляет значение; возвращает false, если оно уже есть в дереве.
+func (t *BST) Insert(v int) bool {
+        <span class="cov8" title="1">if t.root == nil </span>{
+                <span class="cov8" title="1">t.root = &amp;BSTNode{Value: v}
+                return true
+</span>        }
+        <span class="cov8" title="1">cur := t.root
+        for </span>{
+                <span class="cov8" title="1">switch </span>{
+                case v == cur.Value:
+                        <span class="cov8" title="1">return false</span>
+                case v &lt; cur.Value:
+                        <span class="cov8" title="1">if cur.Left == nil </span>{
+                                <span class="cov8" title="1">cur.Left = &amp;BSTNode{Value: v}
+                                return true
+</span>                        }
+                        <span class="cov8" title="1">cur = cur.Left</span>
+                default:
+                        <span class="cov8" title="1">if cur.Right == nil </span>{
+                                <span class="cov8" title="1">cur.Right = &amp;BSTNode{Value: v}
+                                return true
+</span>                        }
+                        <span class="cov8" title="1">cur = cur.Right</span>
+                }
+        }
+}
+
+// InOrder обходит дерево в симметричном порядке (по возрастанию) без
+// рекурсии: явный стек Stack из ЛР1 не даёт переполнить стек вызовов
+// на вырожденном дереве. Для каждого узла вызывается visit.
+func (t *BST) InOrder(visit func(*BSTNode)) {
+        <span class="cov8" title="1">var st Stack[*BSTNode]
+        cur := t.root
+        for cur != nil || !st.Empty() </span>{
+                <span class="cov8" title="1">for cur != nil </span>{
+                        <span class="cov8" title="1">st.Push(cur)
+                        cur = cur.Left
+</span>                }
+                <span class="cov8" title="1">n, _ := st.Pop()
+                visit(n)
+                cur = n.Right</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package ds
+
+type chainEntry[V any] struct {
+        key string
+        val V
+}
+
+// ChainTable — хеш-таблица с разрешением коллизий методом цепочек.
+// Каждая корзина — односвязный список (SinglyList из ЛР1).
+// При коэффициенте заполнения &gt; 0.75 таблица удваивается.
+type ChainTable[V any] struct {
+        buckets []*SinglyList[chainEntry[V]]
+        size    int
+
+        Collisions int // вставки новых ключей в уже непустую корзину
+        Resizes    int // количество увеличений таблицы
+}
+
+const chainMaxLoad = 0.75
+
+// NewChainTable создаёт таблицу с заданным начальным числом корзин.
+func NewChainTable[V any](capacity int) *ChainTable[V] {
+        <span class="cov8" title="1">if capacity &lt; 8 </span>{
+                <span class="cov8" title="1">capacity = 8
+</span>        }
+        <span class="cov8" title="1">return &amp;ChainTable[V]{buckets: make([]*SinglyList[chainEntry[V]], capacity)}</span>
+}
+
+func (t *ChainTable[V]) index(key string) int {
+        <span class="cov8" title="1">return int(hashFNV(key, 0) % uint64(len(t.buckets)))
+</span>}
+
+func keyMatcher[V any](key string) func(*chainEntry[V]) bool {
+        <span class="cov8" title="1">return func(e *chainEntry[V]) bool </span>{ <span class="cov8" title="1">return e.key == key }</span>
+}
+
+// Put добавляет пару или обновляет значение существующего ключа.
+func (t *ChainTable[V]) Put(key string, val V) {
+        <span class="cov8" title="1">i := t.index(key)
+        b := t.buckets[i]
+        if b == nil </span>{
+                <span class="cov8" title="1">b = &amp;SinglyList[chainEntry[V]]{}
+                t.buckets[i] = b
+</span>        }
+        <span class="cov8" title="1">if e := b.Find(keyMatcher[V](key)); e != nil </span>{
+                <span class="cov8" title="1">e.val = val
+                return
+</span>        }
+        <span class="cov8" title="1">if b.Len() &gt; 0 </span>{
+                <span class="cov8" title="1">t.Collisions++
+</span>        }
+        <span class="cov8" title="1">b.PushBack(chainEntry[V]{key, val})
+        t.size++
+        if float64(t.size) &gt; chainMaxLoad*float64(len(t.buckets)) </span>{
+                <span class="cov8" title="1">t.grow()
+</span>        }
+}
+
+// Get возвращает значение по ключу.
+func (t *ChainTable[V]) Get(key string) (V, bool) {
+        <span class="cov8" title="1">if b := t.buckets[t.index(key)]; b != nil </span>{
+                <span class="cov8" title="1">if e := b.Find(keyMatcher[V](key)); e != nil </span>{
+                        <span class="cov8" title="1">return e.val, true
+</span>                }
+        }
+        <span class="cov8" title="1">var zero V
+        return zero, false</span>
+}
+
+// Delete удаляет ключ; возвращает true, если он был в таблице.
+func (t *ChainTable[V]) Delete(key string) bool {
+        <span class="cov8" title="1">b := t.buckets[t.index(key)]
+        if b == nil || !b.RemoveFirst(keyMatcher[V](key)) </span>{
+                <span class="cov8" title="1">return false
+</span>        }
+        <span class="cov8" title="1">t.size--
+        return true</span>
+}
+
+// Len возвращает количество пар.
+func (t *ChainTable[V]) Len() int {
+        <span class="cov8" title="1">return t.size
+</span>}
+
+// Each вызывает f для каждой пары (порядок не определён).
+func (t *ChainTable[V]) Each(f func(key string, val V)) {
+        <span class="cov8" title="1">for _, b := range t.buckets </span>{
+                <span class="cov8" title="1">if b != nil </span>{
+                        <span class="cov8" title="1">b.Each(func(e *chainEntry[V]) </span>{ <span class="cov8" title="1">f(e.key, e.val) }</span>)
+                }
+        }
+}
+
+// LoadFactor возвращает коэффициент заполнения (пар на корзину).
+func (t *ChainTable[V]) LoadFactor() float64 {
+        <span class="cov8" title="1">return float64(t.size) / float64(len(t.buckets))
+</span>}
+
+// Stats возвращает длину самой длинной цепочки и среднюю длину
+// среди непустых корзин.
+func (t *ChainTable[V]) Stats() (maxChain int, avgChain float64) {
+        <span class="cov8" title="1">used := 0
+        for _, b := range t.buckets </span>{
+                <span class="cov8" title="1">if b == nil || b.Len() == 0 </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">used++
+                if b.Len() &gt; maxChain </span>{
+                        <span class="cov8" title="1">maxChain = b.Len()
+</span>                }
+        }
+        <span class="cov8" title="1">if used &gt; 0 </span>{
+                <span class="cov8" title="1">avgChain = float64(t.size) / float64(used)
+</span>        }
+        <span class="cov8" title="1">return</span>
+}
+
+// grow удваивает число корзин и заново распределяет все пары.
+func (t *ChainTable[V]) grow() {
+        <span class="cov8" title="1">old := t.buckets
+        t.buckets = make([]*SinglyList[chainEntry[V]], len(old)*2)
+        t.Resizes++
+        for _, b := range old </span>{
+                <span class="cov8" title="1">if b == nil </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">b.Each(func(e *chainEntry[V]) </span>{
+                        <span class="cov8" title="1">i := t.index(e.key)
+                        if t.buckets[i] == nil </span>{
+                                <span class="cov8" title="1">t.buckets[i] = &amp;SinglyList[chainEntry[V]]{}
+</span>                        }
+                        <span class="cov8" title="1">t.buckets[i].PushBack(*e)</span>
+                })
+        }
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package ds
+
+// DNode — узел двусвязного списка. Наружу отдаётся «ручка» узла,
+// чтобы удалять его за O(1), не разыскивая по значению.
+type DNode[T any] struct {
+        Value T
+        prev  *DNode[T]
+        next  *DNode[T]
+}
+
+// DoublyList — двусвязный список.
+type DoublyList[T any] struct {
+        head, tail *DNode[T]
+        count      int
+}
+
+// PushBack добавляет элемент в конец и возвращает его узел.
+func (l *DoublyList[T]) PushBack(v T) *DNode[T] {
+        <span class="cov8" title="1">n := &amp;DNode[T]{Value: v, prev: l.tail}
+        if l.tail != nil </span>{
+                <span class="cov8" title="1">l.tail.next = n
+</span>        } else {
+                <span class="cov8" title="1">l.head = n
+</span>        }
+        <span class="cov8" title="1">l.tail = n
+        l.count++
+        return n</span>
+}
+
+// PushFront добавляет элемент в начало и возвращает его узел.
+func (l *DoublyList[T]) PushFront(v T) *DNode[T] {
+        <span class="cov8" title="1">n := &amp;DNode[T]{Value: v, next: l.head}
+        if l.head != nil </span>{
+                <span class="cov8" title="1">l.head.prev = n
+</span>        } else {
+                <span class="cov8" title="1">l.tail = n
+</span>        }
+        <span class="cov8" title="1">l.head = n
+        l.count++
+        return n</span>
+}
+
+// Front возвращает первый узел (nil, если список пуст).
+func (l *DoublyList[T]) Front() *DNode[T] {
+        <span class="cov8" title="1">return l.head
+</span>}
+
+// Remove удаляет узел n, принадлежащий этому списку, за O(1).
+func (l *DoublyList[T]) Remove(n *DNode[T]) {
+        <span class="cov8" title="1">if n.prev != nil </span>{
+                <span class="cov8" title="1">n.prev.next = n.next
+</span>        } else {
+                <span class="cov8" title="1">l.head = n.next
+</span>        }
+        <span class="cov8" title="1">if n.next != nil </span>{
+                <span class="cov8" title="1">n.next.prev = n.prev
+</span>        } else {
+                <span class="cov8" title="1">l.tail = n.prev
+</span>        }
+        <span class="cov8" title="1">n.prev, n.next = nil, nil
+        l.count--</span>
+}
+
+// MoveToBack переносит узел n этого списка в конец за O(1).
+func (l *DoublyList[T]) MoveToBack(n *DNode[T]) {
+        <span class="cov8" title="1">if l.tail == n </span>{
+                <span class="cov8" title="1">return
+</span>        }
+        <span class="cov8" title="1">l.Remove(n)
+        n.prev = l.tail
+        if l.tail != nil </span>{
+                <span class="cov8" title="1">l.tail.next = n
+</span>        } else {
+                <span class="cov0" title="0">l.head = n
+</span>        }
+        <span class="cov8" title="1">l.tail = n
+        l.count++</span>
+}
+
+// Len возвращает количество элементов.
+func (l *DoublyList[T]) Len() int {
+        <span class="cov8" title="1">return l.count
+</span>}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package ds
+
+type fullNode struct {
+        value       string
+        left, right *fullNode
+}
+type FullBinaryTree struct {
+        root  *fullNode
+        order []string
+}
+
+func (t *FullBinaryTree) Insert(v string) {
+        <span class="cov8" title="1">n := &amp;fullNode{value: v}
+        t.order = append(t.order, v)
+        if t.root == nil </span>{
+                <span class="cov8" title="1">t.root = n
+                return
+</span>        }
+        <span class="cov8" title="1">q := []*fullNode{t.root}
+        for len(q) &gt; 0 </span>{
+                <span class="cov8" title="1">p := q[0]
+                q = q[1:]
+                if p.left == nil </span>{
+                        <span class="cov8" title="1">p.left = n
+                        return
+</span>                }
+                <span class="cov8" title="1">if p.right == nil </span>{
+                        <span class="cov8" title="1">p.right = n
+                        return
+</span>                }
+                <span class="cov8" title="1">q = append(q, p.left, p.right)</span>
+        }
+}
+func containsFull(n *fullNode, v string) bool {
+        <span class="cov8" title="1">return n != nil &amp;&amp; (n.value == v || containsFull(n.left, v) || containsFull(n.right, v))
+</span>}
+func (t *FullBinaryTree) Contains(v string) bool { <span class="cov8" title="1">return containsFull(t.root, v) }</span>
+func full(n *fullNode) bool {
+        <span class="cov8" title="1">if n == nil </span>{
+                <span class="cov8" title="1">return true
+</span>        }
+        <span class="cov8" title="1">return (n.left == nil) == (n.right == nil) &amp;&amp; full(n.left) &amp;&amp; full(n.right)</span>
+}
+func (t *FullBinaryTree) IsFull() bool     { <span class="cov8" title="1">return full(t.root) }</span>
+func (t *FullBinaryTree) Values() []string { <span class="cov8" title="1">return append([]string(nil), t.order...) }</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package ds
+
+// mix — финальное перемешивание битов (из MurmurHash3), чтобы остаток
+// от деления на размер таблицы зависел от всех битов хеша.
+func mix(h uint64) uint64 {
+        <span class="cov8" title="1">h ^= h &gt;&gt; 33
+        h *= 0xff51afd7ed558ccd
+        h ^= h &gt;&gt; 33
+        h *= 0xc4ceb9fe1a85ec53
+        h ^= h &gt;&gt; 33
+        return h
+</span>}
+
+// hashFNV — хеш FNV-1a с «солью» seed (первая хеш-функция).
+func hashFNV(s string, seed uint64) uint64 {
+        <span class="cov8" title="1">h := uint64(14695981039346656037) ^ seed
+        for i := 0; i &lt; len(s); i++ </span>{
+                <span class="cov8" title="1">h ^= uint64(s[i])
+                h *= 1099511628211
+</span>        }
+        <span class="cov8" title="1">return mix(h)</span>
+}
+
+// hashPoly — полиномиальный хеш с «солью» seed (вторая хеш-функция кукушки).
+func hashPoly(s string, seed uint64) uint64 {
+        <span class="cov8" title="1">h := seed
+        for i := 0; i &lt; len(s); i++ </span>{
+                <span class="cov8" title="1">h = h*1000003 + uint64(s[i]) + 1
+</span>        }
+        <span class="cov8" title="1">return mix(h)</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package ds
+
+import (
+        "encoding/json"
+        "fmt"
+        "io"
+)
+
+// SaveObject writes logical contents; LoadObject restores into an empty object.
+func SaveObject(w io.Writer, values []string) error { <span class="cov8" title="1">return SaveText(w, values) }</span>
+func LoadObject(r io.Reader, insert func(string)) error {
+        <span class="cov8" title="1">v, e := LoadText(r)
+        if e != nil </span>{
+                <span class="cov8" title="1">return e
+</span>        }
+        <span class="cov8" title="1">for _, x := range v </span>{
+                <span class="cov8" title="1">insert(x)
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+func (l *SinglyList[T]) Values() []T { <span class="cov8" title="1">var v []T; l.Each(func(x *T) </span>{ <span class="cov8" title="1">v = append(v, *x) }</span>); <span class="cov8" title="1">return v</span> }
+func (l *DoublyList[T]) Values() []T {
+        <span class="cov8" title="1">var v []T
+        for n := l.head; n != nil; n = n.next </span>{
+                <span class="cov8" title="1">v = append(v, n.Value)
+</span>        }
+        <span class="cov8" title="1">return v</span>
+}
+func (t *OpenTable[V]) Each(f func(string, V)) {
+        <span class="cov8" title="1">for _, s := range t.slots </span>{
+                <span class="cov8" title="1">if s.state == slotUsed </span>{
+                        <span class="cov8" title="1">f(s.key, s.val)
+</span>                }
+        }
+}
+
+type Entry[V any] struct {
+        Key   string
+        Value V
+}
+
+func SaveTable[V any](w io.Writer, each func(func(string, V))) error {
+        <span class="cov8" title="1">entries := []Entry[V]{}
+        each(func(k string, v V) </span>{ <span class="cov8" title="1">entries = append(entries, Entry[V]{k, v}) }</span>)
+        <span class="cov8" title="1">return json.NewEncoder(w).Encode(entries)</span>
+}
+func LoadTable[V any](r io.Reader, put func(string, V)) error {
+        <span class="cov8" title="1">var entries []Entry[V]
+        if e := json.NewDecoder(r).Decode(&amp;entries); e != nil </span>{
+                <span class="cov8" title="1">return e
+</span>        }
+        <span class="cov8" title="1">for _, x := range entries </span>{
+                <span class="cov8" title="1">put(x.Key, x.Value)
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// SaveOpenText preserves table configuration as well as entries.
+func SaveOpenText[V any](w io.Writer, t *OpenTable[V]) error {
+        <span class="cov8" title="1">return json.NewEncoder(w).Encode(t.Snapshot())
+</span>}
+func LoadOpenText[V any](r io.Reader) (*OpenTable[V], error) {
+        <span class="cov8" title="1">var s OpenSnapshot[V]
+        if e := json.NewDecoder(r).Decode(&amp;s); e != nil </span>{
+                <span class="cov8" title="1">return nil, e
+</span>        }
+        <span class="cov8" title="1">return restoreOpen(s)</span>
+}
+func restoreOpen[V any](s OpenSnapshot[V]) (*OpenTable[V], error) {
+        <span class="cov8" title="1">if s.Capacity &lt; 8 || s.Capacity &gt; 1&lt;&lt;20 || s.Capacity&amp;(s.Capacity-1) != 0 || !(s.MaxLoad &gt; 0 &amp;&amp; s.MaxLoad &lt; 1) || float64(len(s.Entries)) &gt; float64(s.Capacity)*s.MaxLoad </span>{
+                <span class="cov8" title="1">return nil, fmt.Errorf("invalid table configuration")
+</span>        }
+        <span class="cov8" title="1">t := NewOpenTable[V](s.Double, s.Capacity, s.MaxLoad)
+        for _, e := range s.Entries </span>{
+                <span class="cov8" title="1">t.Put(e.Key, e.Value)
+</span>        }
+        <span class="cov8" title="1">return t, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package ds
+
+type slotState uint8
+
+const (
+        slotEmpty slotState = iota
+        slotUsed
+        slotDeleted // «надгробие»: ячейка освободилась, но цепочка проб через неё идёт дальше
+)
+
+type openSlot[V any] struct {
+        state slotState
+        key   string
+        val   V
+}
+
+// OpenTable — хеш-таблица с открытой адресацией (задание 6.1, вариант 1).
+// Все пары лежат прямо в массиве ячеек; при коллизии ищется другая ячейка
+// по последовательности проб idx, idx+step, idx+2·step, … (по модулю размера):
+//
+//   - линейное апробирование: step = 1;
+//   - двойное хеширование: step = h2(key), вторая хеш-функция (всегда нечётная).
+//
+// Размер таблицы — степень двойки, поэтому нечётный шаг взаимно прост с ним
+// и последовательность проб обходит все ячейки. Удаление помечает ячейку
+// «надгробием». При заполнении (с учётом надгробий) выше maxLoad таблица
+// перестраивается: удваивается или просто очищается от надгробий.
+type OpenTable[V any] struct {
+        slots       []openSlot[V]
+        mask        int
+        live, tombs int
+        double      bool
+        maxLoad     float64
+
+        Collisions int // новые ключи, попавшие не в свою первую ячейку
+        Resizes    int // перестроения таблицы
+        Probes     int // число просмотренных ячеек во всех вызовах Get
+}
+
+// NewLinearTable — таблица с линейным апробированием (макс. заполнение 0.7).
+func NewLinearTable[V any](capacity int) *OpenTable[V] {
+        <span class="cov8" title="1">return NewOpenTable[V](false, capacity, 0.7)
+</span>}
+
+// NewDoubleHashTable — таблица с двойным хешированием (макс. заполнение 0.7).
+func NewDoubleHashTable[V any](capacity int) *OpenTable[V] {
+        <span class="cov8" title="1">return NewOpenTable[V](true, capacity, 0.7)
+</span>}
+
+// NewOpenTable создаёт таблицу; capacity округляется вверх до степени двойки,
+// maxLoad (0 &lt; maxLoad &lt; 1) — предел заполнения, после которого таблица
+// перестраивается.
+func NewOpenTable[V any](double bool, capacity int, maxLoad float64) *OpenTable[V] {
+        <span class="cov8" title="1">size := 8
+        for size &lt; capacity </span>{
+                <span class="cov8" title="1">size &lt;&lt;= 1
+</span>        }
+        <span class="cov8" title="1">return &amp;OpenTable[V]{
+                slots:   make([]openSlot[V], size),
+                mask:    size - 1,
+                double:  double,
+                maxLoad: maxLoad,
+</span>        }
+}
+
+func (t *OpenTable[V]) start(key string) int {
+        <span class="cov8" title="1">return int(hashFNV(key, 0) &amp; uint64(t.mask))
+</span>}
+
+func (t *OpenTable[V]) step(key string) int {
+        <span class="cov8" title="1">if !t.double </span>{
+                <span class="cov8" title="1">return 1
+</span>        }
+        <span class="cov8" title="1">return int(hashPoly(key, 0)&amp;uint64(t.mask)) | 1</span>
+}
+
+// Put добавляет пару или обновляет значение существующего ключа.
+func (t *OpenTable[V]) Put(key string, val V) {
+        <span class="cov8" title="1">first := t.start(key)
+        step := t.step(key)
+        idx := first
+        deleted := -1 // первое встреченное «надгробие» — туда можно вставить новый ключ
+</span>
+        <span class="cov8" title="1">for i := 0; i &lt;= t.mask; i++ </span>{
+                <span class="cov8" title="1">s := &amp;t.slots[idx]
+                switch s.state </span>{
+                case slotUsed:
+                        <span class="cov8" title="1">if s.key == key </span>{
+                                <span class="cov8" title="1">s.val = val
+                                return
+</span>                        }
+                case slotDeleted:
+                        <span class="cov8" title="1">if deleted &lt; 0 </span>{
+                                <span class="cov8" title="1">deleted = idx
+</span>                        }
+                case slotEmpty:
+                        // Ключа в таблице нет — вставляем (предпочтительно на «надгробие»).
+                        <span class="cov8" title="1">target := idx
+                        if deleted &gt;= 0 </span>{
+                                <span class="cov8" title="1">target = deleted
+                                t.tombs--
+</span>                        }
+                        <span class="cov8" title="1">t.slots[target] = openSlot[V]{slotUsed, key, val}
+                        t.live++
+                        if target != first </span>{
+                                <span class="cov8" title="1">t.Collisions++
+</span>                        }
+                        <span class="cov8" title="1">t.rebuildIfNeeded()
+                        return</span>
+                }
+                <span class="cov8" title="1">idx = (idx + step) &amp; t.mask</span>
+        }
+
+        // Пустых ячеек не осталось (возможно только при maxLoad около 1).
+        <span class="cov8" title="1">if deleted &gt;= 0 </span>{
+                <span class="cov8" title="1">t.slots[deleted] = openSlot[V]{slotUsed, key, val}
+                t.tombs--
+                t.live++
+                return
+</span>        }
+        <span class="cov8" title="1">t.rebuild(len(t.slots) * 2)
+        t.Put(key, val)</span>
+}
+
+// find возвращает индекс ячейки с ключом или -1.
+func (t *OpenTable[V]) find(key string, countProbes bool) int {
+        <span class="cov8" title="1">idx := t.start(key)
+        step := t.step(key)
+        for i := 0; i &lt;= t.mask; i++ </span>{
+                <span class="cov8" title="1">s := &amp;t.slots[idx]
+                if countProbes </span>{
+                        <span class="cov8" title="1">t.Probes++
+</span>                }
+                <span class="cov8" title="1">if s.state == slotEmpty </span>{
+                        <span class="cov8" title="1">return -1
+</span>                }
+                <span class="cov8" title="1">if s.state == slotUsed &amp;&amp; s.key == key </span>{
+                        <span class="cov8" title="1">return idx
+</span>                }
+                <span class="cov8" title="1">idx = (idx + step) &amp; t.mask</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+
+// Get возвращает значение по ключу.
+func (t *OpenTable[V]) Get(key string) (V, bool) {
+        <span class="cov8" title="1">if i := t.find(key, true); i &gt;= 0 </span>{
+                <span class="cov8" title="1">return t.slots[i].val, true
+</span>        }
+        <span class="cov8" title="1">var zero V
+        return zero, false</span>
+}
+
+// Delete удаляет ключ; возвращает true, если он был в таблице.
+func (t *OpenTable[V]) Delete(key string) bool {
+        <span class="cov8" title="1">i := t.find(key, false)
+        if i &lt; 0 </span>{
+                <span class="cov8" title="1">return false
+</span>        }
+        <span class="cov8" title="1">t.slots[i] = openSlot[V]{state: slotDeleted}
+        t.live--
+        t.tombs++
+        return true</span>
+}
+
+// Len возвращает количество пар.
+func (t *OpenTable[V]) Len() int {
+        <span class="cov8" title="1">return t.live
+</span>}
+
+// LoadFactor возвращает долю занятых ячеек (без «надгробий»).
+func (t *OpenTable[V]) LoadFactor() float64 {
+        <span class="cov8" title="1">return float64(t.live) / float64(len(t.slots))
+</span>}
+
+func (t *OpenTable[V]) rebuildIfNeeded() {
+        <span class="cov8" title="1">size := float64(len(t.slots))
+        if float64(t.live+t.tombs) &lt;= t.maxLoad*size </span>{
+                <span class="cov8" title="1">return
+</span>        }
+        <span class="cov8" title="1">if float64(t.live) &gt; t.maxLoad/2*size </span>{
+                <span class="cov8" title="1">t.rebuild(len(t.slots) * 2)
+</span>        } else {
+                <span class="cov8" title="1">t.rebuild(len(t.slots)) // много надгробий — достаточно их вычистить
+</span>        }
+}
+
+// rebuild создаёт новый массив ячеек и заново вставляет в него все пары.
+func (t *OpenTable[V]) rebuild(size int) {
+        <span class="cov8" title="1">old := t.slots
+        t.slots = make([]openSlot[V], size)
+        t.mask = size - 1
+        t.live, t.tombs = 0, 0
+        t.Resizes++
+        for i := range old </span>{
+                <span class="cov8" title="1">if old[i].state != slotUsed </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">idx := t.start(old[i].key)
+                step := t.step(old[i].key)
+                for t.slots[idx].state != slotEmpty </span>{
+                        <span class="cov8" title="1">idx = (idx + step) &amp; t.mask
+</span>                }
+                <span class="cov8" title="1">t.slots[idx] = old[i]
+                t.live++</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package ds
+
+import "errors"
+
+type QueueADT struct{ data []string }
+
+func (q *QueueADT) Push(v string) { <span class="cov8" title="1">q.data = append(q.data, v) }</span>
+func (q *QueueADT) Get() (string, error) {
+        <span class="cov8" title="1">if len(q.data) == 0 </span>{
+                <span class="cov8" title="1">return "", errors.New("queue is empty")
+</span>        }
+        <span class="cov8" title="1">return q.data[0], nil</span>
+}
+func (q *QueueADT) Pop() (string, error) {
+        <span class="cov8" title="1">v, e := q.Get()
+        if e == nil </span>{
+                <span class="cov8" title="1">q.data[0] = ""
+                q.data = q.data[1:]
+</span>        }
+        <span class="cov8" title="1">return v, e</span>
+}
+func (q *QueueADT) Values() []string { <span class="cov8" title="1">return append([]string(nil), q.data...) }</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package ds
+
+import (
+        "encoding/json"
+        "io"
+)
+
+// SaveText записывает последовательность элементов в JSON.
+func SaveText(w io.Writer, values []string) error { <span class="cov8" title="1">return json.NewEncoder(w).Encode(values) }</span>
+
+// LoadText читает последовательность элементов из JSON.
+func LoadText(r io.Reader) ([]string, error) {
+        <span class="cov8" title="1">var values []string
+        err := json.NewDecoder(r).Decode(&amp;values)
+        return values, err
+</span>}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package ds
+
+import "sort"
+
+// Set — АТД «Множество» (задание 2). Построено на хеш-таблице ChainTable,
+// поэтому добавление, удаление и проверка наличия выполняются за O(1)
+// в среднем.
+type Set struct {
+        t *ChainTable[struct{}]
+}
+
+// NewSet создаёт пустое множество.
+func NewSet() *Set {
+        <span class="cov8" title="1">return &amp;Set{t: NewChainTable[struct{}](16)}
+</span>}
+
+// Add добавляет элемент; возвращает true, если его не было.
+func (s *Set) Add(v string) bool {
+        <span class="cov8" title="1">if s.Has(v) </span>{
+                <span class="cov8" title="1">return false
+</span>        }
+        <span class="cov8" title="1">s.t.Put(v, struct{}{})
+        return true</span>
+}
+
+// Delete удаляет элемент; возвращает true, если он был во множестве.
+func (s *Set) Delete(v string) bool {
+        <span class="cov8" title="1">return s.t.Delete(v)
+</span>}
+
+// Has проверяет, входит ли элемент во множество.
+func (s *Set) Has(v string) bool {
+        <span class="cov8" title="1">_, ok := s.t.Get(v)
+        return ok
+</span>}
+
+// Len возвращает количество элементов.
+func (s *Set) Len() int {
+        <span class="cov8" title="1">return s.t.Len()
+</span>}
+
+// Values возвращает элементы в лексикографическом порядке.
+func (s *Set) Values() []string {
+        <span class="cov8" title="1">out := make([]string, 0, s.t.Len())
+        s.t.Each(func(k string, _ struct{}) </span>{ <span class="cov8" title="1">out = append(out, k) }</span>)
+        <span class="cov8" title="1">sort.Strings(out)
+        return out</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package ds
+
+type snode[T any] struct {
+        value T
+        next  *snode[T]
+}
+
+// SinglyList — односвязный список (с указателем на хвост).
+type SinglyList[T any] struct {
+        head, tail *snode[T]
+        count      int
+}
+
+// PushBack добавляет элемент в конец списка за O(1).
+func (l *SinglyList[T]) PushBack(v T) {
+        <span class="cov8" title="1">n := &amp;snode[T]{value: v}
+        if l.head == nil </span>{
+                <span class="cov8" title="1">l.head = n
+</span>        } else {
+                <span class="cov8" title="1">l.tail.next = n
+</span>        }
+        <span class="cov8" title="1">l.tail = n
+        l.count++</span>
+}
+
+// PushFront добавляет элемент в начало списка за O(1).
+func (l *SinglyList[T]) PushFront(v T) {
+        <span class="cov8" title="1">n := &amp;snode[T]{value: v, next: l.head}
+        l.head = n
+        if l.tail == nil </span>{
+                <span class="cov8" title="1">l.tail = n
+</span>        }
+        <span class="cov8" title="1">l.count++</span>
+}
+
+// Find возвращает указатель на первый элемент, для которого match вернул true.
+// Через указатель значение можно изменить на месте.
+func (l *SinglyList[T]) Find(match func(*T) bool) *T {
+        <span class="cov8" title="1">for n := l.head; n != nil; n = n.next </span>{
+                <span class="cov8" title="1">if match(&amp;n.value) </span>{
+                        <span class="cov8" title="1">return &amp;n.value
+</span>                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// RemoveFirst удаляет первый подходящий элемент; возвращает true, если он найден.
+func (l *SinglyList[T]) RemoveFirst(match func(*T) bool) bool {
+        <span class="cov8" title="1">var prev *snode[T]
+        for n := l.head; n != nil; prev, n = n, n.next </span>{
+                <span class="cov8" title="1">if !match(&amp;n.value) </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">if prev == nil </span>{
+                        <span class="cov8" title="1">l.head = n.next
+</span>                } else {
+                        <span class="cov8" title="1">prev.next = n.next
+</span>                }
+                <span class="cov8" title="1">if n == l.tail </span>{
+                        <span class="cov8" title="1">l.tail = prev
+</span>                }
+                <span class="cov8" title="1">l.count--
+                return true</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// Each вызывает f для каждого элемента по порядку.
+func (l *SinglyList[T]) Each(f func(*T)) {
+        <span class="cov8" title="1">for n := l.head; n != nil; n = n.next </span>{
+                <span class="cov8" title="1">f(&amp;n.value)
+</span>        }
+}
+
+// Len возвращает количество элементов.
+func (l *SinglyList[T]) Len() int {
+        <span class="cov8" title="1">return l.count
+</span>}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package ds
+
+import "errors"
+
+// ErrEmptyStack — операция над пустым стеком.
+var ErrEmptyStack = errors.New("Stack is empty")
+
+// Stack — АТД «Стек» (LIFO).
+type Stack[T any] struct {
+        data []T
+}
+
+// Push кладёт элемент на вершину стека.
+func (s *Stack[T]) Push(v T) {
+        <span class="cov8" title="1">s.data = append(s.data, v)
+</span>}
+
+// Pop снимает и возвращает верхний элемент.
+func (s *Stack[T]) Pop() (T, error) {
+        <span class="cov8" title="1">var zero T
+        if len(s.data) == 0 </span>{
+                <span class="cov8" title="1">return zero, ErrEmptyStack
+</span>        }
+        <span class="cov8" title="1">v := s.data[len(s.data)-1]
+        s.data[len(s.data)-1] = zero
+        s.data = s.data[:len(s.data)-1]
+        return v, nil</span>
+}
+
+// Peek возвращает верхний элемент, не снимая его.
+func (s *Stack[T]) Peek() (T, error) {
+        <span class="cov8" title="1">if len(s.data) == 0 </span>{
+                <span class="cov8" title="1">var zero T
+                return zero, ErrEmptyStack
+</span>        }
+        <span class="cov8" title="1">return s.data[len(s.data)-1], nil</span>
+}
+
+// Len возвращает количество элементов.
+func (s *Stack[T]) Len() int {
+        <span class="cov8" title="1">return len(s.data)
+</span>}
+
+// Empty сообщает, пуст ли стек.
+func (s *Stack[T]) Empty() bool {
+        <span class="cov8" title="1">return len(s.data) == 0
+</span>}
+
+// Values возвращает элементы от дна к вершине.
+func (s *Stack[T]) Values() []T {
+        <span class="cov8" title="1">return append([]T(nil), s.data...)
+</span>}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

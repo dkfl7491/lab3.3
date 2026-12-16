@@ -1,0 +1,24 @@
+digraph G { graph [rankdir=TB, bgcolor="white", dpi=160]; node [shape=record,fontname="DejaVu Sans",fontsize=10]; edge [dir=both,arrowtail=diamond,arrowhead=none];
+Array [label="{Array|- data|+ Push, Insert, Get, Remove}"];
+SinglyList [label="{SinglyList|- head, tail, count|+ PushBack, Each, RemoveFirst}"];
+DoublyList [label="{DoublyList|- head, tail, count|+ PushBack, Remove, MoveToBack}"];
+QueueADT [label="{QueueADT|- data|+ Push, Pop, Get}"];
+Stack [label="{Stack|- data|+ Push, Pop, Peek}"];
+FullBinaryTree [label="{FullBinaryTree|- root, order|+ Insert, Contains, IsFull}"];
+Set [label="{Set|- t|+ Add, Delete, Has}"];
+ChainTable [label="{ChainTable|- buckets, size|+ Collisions, Resizes|+ Put, Get, Delete, Each}"];
+OpenTable [label="{OpenTable|- slots, mask, live, tombs, double, maxLoad|+ Collisions, Resizes, Probes|+ Put, Get, Delete, Each}"];
+DNode [label="{DNode|- prev, next|+ Value}"];
+fullNode [label="{fullNode|- value, left, right}"];
+openSlot [label="{openSlot|- state, key, val}"];
+snode [label="{snode|- value, next}"];
+BST [label="{BST|- root|+ Insert, InOrder}"];
+BSTNode [label="{BSTNode|+ Value, Left, Right}"];
+BST -> BSTNode;
+SinglyList -> snode;
+DoublyList -> DNode;
+FullBinaryTree -> fullNode;
+Set -> ChainTable;
+ChainTable -> SinglyList;
+OpenTable -> openSlot;
+}

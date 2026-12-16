@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: lab3/ds
+cpu: 13th Gen Intel(R) Core(TM) i5-13420H
+BenchmarkStructures/Array-12         	     742	   1689285 ns/op	       168.9 ns/insert	  704858 B/op	    9918 allocs/op
+BenchmarkStructures/Singly-12        	     700	   1518922 ns/op	       151.9 ns/insert	  278881 B/op	   19900 allocs/op
+BenchmarkStructures/Doubly-12        	     801	   1792744 ns/op	       179.3 ns/insert	  358882 B/op	   19900 allocs/op
+BenchmarkStructures/Queue-12         	     886	   1557375 ns/op	       155.7 ns/insert	  704851 B/op	    9918 allocs/op
+BenchmarkStructures/Stack-12         	     757	   1539825 ns/op	       154.0 ns/insert	  704851 B/op	    9918 allocs/op
+BenchmarkStructures/Tree-12          	       1	2077668051 ns/op	    207766 ns/insert	1308035584 B/op	  236086 allocs/op
+BenchmarkStructures/Chain-12         	     123	   9579187 ns/op	       957.9 ns/insert	 1763050 B/op	   48361 allocs/op
+BenchmarkStructures/Linear-12        	     195	   6132541 ns/op	       613.3 ns/insert	 1351462 B/op	    9911 allocs/op
+BenchmarkStructures/Double-12        	     238	   5749029 ns/op	       574.9 ns/insert	 1351460 B/op	    9911 allocs/op
+BenchmarkQueue-12                    	19575567	       100.5 ns/op	      16 B/op	       1 allocs/op
+PASS
+ok  	lab3/ds	19.041s

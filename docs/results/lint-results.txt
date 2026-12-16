@@ -1,0 +1,14 @@
+make -C cpp lint
+make[1]: вход в каталог «/home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp»
+clang-tidy Serialization.cpp Array.cpp ForwardList.cpp List.cpp Queue.cpp Stack.cpp FullBinaryTree.cpp -- -std=c++17
+[1/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/Serialization.cpp.
+[2/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/Array.cpp.
+[3/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/ForwardList.cpp.
+[4/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/List.cpp.
+[5/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/Queue.cpp.
+[6/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/Stack.cpp.
+[7/7] Processing file /home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp/FullBinaryTree.cpp.
+make[1]: выход из каталога «/home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp»
+cd go && golangci-lint run ./... && golangci-lint run --build-tags testify ./... && go vet ./...
+0 issues.
+0 issues.

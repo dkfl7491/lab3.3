@@ -1,0 +1,8 @@
+make -C cpp sanitize
+make[1]: вход в каталог «/home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp»
+g++ -std=c++17 -Wall -Wextra -Wpedantic -O0 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests.cpp Serialization.cpp Array.cpp ForwardList.cpp List.cpp Queue.cpp Stack.cpp FullBinaryTree.cpp -o tests-sanitize
+ASAN_OPTIONS=detect_leaks=1 ./tests-sanitize
+Running 10 test cases...
+
+[1;32;49m*** No errors detected
+[0;39;49mmake[1]: выход из каталога «/home/cthrsis/Рабочий стол/lab3.3/lab3.3/cpp»
