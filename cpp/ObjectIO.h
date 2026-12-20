@@ -32,3 +32,31 @@ inline void loadObject(std::istream& in,OpenTable<std::string>& a) {
     auto v=loadBinary(in); if(v.size()%2) throw std::runtime_error("invalid pairs");
     for(std::size_t i=0;i<v.size();i+=2) a.put(v[i],v[i+1]);
 }
+
+// Для целочисленных значений в таблице: те же пары строк в бинарном файле.
+inline void saveObject(std::ostream& out, const OpenTable<int>& a)
+{
+    std::vector<std::string> values;
+    for (const auto& entry : a.entries()) {
+        values.push_back(entry.first);
+        values.push_back(std::to_string(entry.second));
+    }
+    saveBinary(out, values);
+}
+
+inline void loadObject(std::istream& in, OpenTable<int>& a)
+{
+    const auto values = loadBinary(in);
+    if (values.size() % 2)
+        throw std::runtime_error("invalid pairs");
+    std::vector<std::pair<std::string, int>> entries;
+    for (std::size_t i = 0; i < values.size(); i += 2) {
+        std::size_t used = 0;
+        const int value = std::stoi(values[i+1], &used);
+        if (used != values[i+1].size())
+            throw std::runtime_error("invalid integer value");
+        entries.emplace_back(values[i], value);
+    }
+    for (const auto& entry : entries)
+        a.put(entry.first, entry.second);
+}

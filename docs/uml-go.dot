@@ -1,7 +1,7 @@
 digraph G { graph [rankdir=TB, bgcolor="white", dpi=160]; node [shape=record,fontname="DejaVu Sans",fontsize=10]; edge [dir=both,arrowtail=diamond,arrowhead=none];
 Array [label="{Array|- data|+ Push, Insert, Get, Remove}"];
-SinglyList [label="{SinglyList|- head, tail, count|+ PushBack, Each, RemoveFirst}"];
-DoublyList [label="{DoublyList|- head, tail, count|+ PushBack, Remove, MoveToBack}"];
+SinglyList [label="{SinglyList|- head, tail, count|+ PushFront, PushBack, InsertBefore, InsertAfter\l+ RemoveFront, RemoveBack, RemoveValue\l+ RemoveBefore, RemoveAfter, Contains, Get\l+ Values, Len, Find, RemoveFirst, Each\l}"];
+DoublyList [label="{DoublyList|- head, tail, count|+ PushFront, PushBack, InsertBefore, InsertAfter\l+ RemoveFront, RemoveBack, RemoveValue\l+ RemoveBefore, RemoveAfter, Contains, Get\l+ Values, Len, Front, Remove, MoveToBack\l}"];
 QueueADT [label="{QueueADT|- data|+ Push, Pop, Get}"];
 Stack [label="{Stack|- data|+ Push, Pop, Peek}"];
 FullBinaryTree [label="{FullBinaryTree|- root, order|+ Insert, Contains, IsFull}"];

@@ -63,25 +63,27 @@
 				
 				<option value="file3">lab3/ds/chaintable.go (100.0%)</option>
 				
-				<option value="file4">lab3/ds/doublylist.go (97.0%)</option>
+				<option value="file4">lab3/ds/doublylist.go (99.0%)</option>
 				
-				<option value="file5">lab3/ds/fulltree.go (100.0%)</option>
+				<option value="file5">lab3/ds/fileio.go (100.0%)</option>
 				
-				<option value="file6">lab3/ds/hash.go (100.0%)</option>
+				<option value="file6">lab3/ds/fulltree.go (100.0%)</option>
 				
-				<option value="file7">lab3/ds/objectio.go (100.0%)</option>
+				<option value="file7">lab3/ds/hash.go (100.0%)</option>
 				
-				<option value="file8">lab3/ds/open.go (100.0%)</option>
+				<option value="file8">lab3/ds/objectio.go (100.0%)</option>
 				
-				<option value="file9">lab3/ds/queue.go (100.0%)</option>
+				<option value="file9">lab3/ds/open.go (100.0%)</option>
 				
-				<option value="file10">lab3/ds/serialization.go (100.0%)</option>
+				<option value="file10">lab3/ds/queue.go (100.0%)</option>
 				
-				<option value="file11">lab3/ds/set.go (100.0%)</option>
+				<option value="file11">lab3/ds/serialization.go (100.0%)</option>
 				
-				<option value="file12">lab3/ds/singlylist.go (100.0%)</option>
+				<option value="file12">lab3/ds/set.go (100.0%)</option>
 				
-				<option value="file13">lab3/ds/stack.go (100.0%)</option>
+				<option value="file13">lab3/ds/singlylist.go (100.0%)</option>
+				
+				<option value="file14">lab3/ds/stack.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -415,6 +417,8 @@ func (t *ChainTable[V]) grow() {
 		
 		<pre class="file" id="file4" style="display: none">package ds
 
+import "reflect"
+
 // DNode — узел двусвязного списка. Наружу отдаётся «ручка» узла,
 // чтобы удалять его за O(1), не разыскивая по значению.
 type DNode[T any] struct {
@@ -496,9 +500,251 @@ func (l *DoublyList[T]) MoveToBack(n *DNode[T]) {
 func (l *DoublyList[T]) Len() int {
         <span class="cov8" title="1">return l.count
 </span>}
+
+func (l *DoublyList[T]) findValue(value T) *DNode[T] {
+        <span class="cov8" title="1">for n := l.head; n != nil; n = n.next </span>{
+                <span class="cov8" title="1">if reflect.DeepEqual(n.Value, value) </span>{
+                        <span class="cov8" title="1">return n
+</span>                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *DoublyList[T]) InsertBefore(target, value T) error {
+        <span class="cov8" title="1">n := l.findValue(target)
+        if n == nil </span>{
+                <span class="cov8" title="1">return ErrListTarget
+</span>        }
+        <span class="cov8" title="1">if n == l.head </span>{
+                <span class="cov8" title="1">l.PushFront(value)
+</span>        } else {
+                <span class="cov8" title="1">added := &amp;DNode[T]{Value: value, prev: n.prev, next: n}
+                n.prev.next = added
+                n.prev = added
+                l.count++
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *DoublyList[T]) InsertAfter(target, value T) error {
+        <span class="cov8" title="1">n := l.findValue(target)
+        if n == nil </span>{
+                <span class="cov8" title="1">return ErrListTarget
+</span>        }
+        <span class="cov8" title="1">if n == l.tail </span>{
+                <span class="cov8" title="1">l.PushBack(value)
+</span>        } else {
+                <span class="cov8" title="1">added := &amp;DNode[T]{Value: value, prev: n, next: n.next}
+                n.next.prev = added
+                n.next = added
+                l.count++
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *DoublyList[T]) RemoveFront() error {
+        <span class="cov8" title="1">if l.head == nil </span>{
+                <span class="cov8" title="1">return ErrListEmpty
+</span>        }
+        <span class="cov8" title="1">l.Remove(l.head)
+        return nil</span>
+}
+
+func (l *DoublyList[T]) RemoveBack() error {
+        <span class="cov8" title="1">if l.tail == nil </span>{
+                <span class="cov8" title="1">return ErrListEmpty
+</span>        }
+        <span class="cov8" title="1">l.Remove(l.tail)
+        return nil</span>
+}
+
+func (l *DoublyList[T]) RemoveValue(value T) error {
+        <span class="cov8" title="1">n := l.findValue(value)
+        if n == nil </span>{
+                <span class="cov8" title="1">return ErrListTarget
+</span>        }
+        <span class="cov8" title="1">l.Remove(n)
+        return nil</span>
+}
+
+func (l *DoublyList[T]) RemoveBefore(target T) error {
+        <span class="cov8" title="1">n := l.findValue(target)
+        if n == nil </span>{
+                <span class="cov8" title="1">return ErrListTarget
+</span>        }
+        <span class="cov8" title="1">if n.prev == nil </span>{
+                <span class="cov8" title="1">return ErrListNeighbor
+</span>        }
+        <span class="cov8" title="1">l.Remove(n.prev)
+        return nil</span>
+}
+
+func (l *DoublyList[T]) RemoveAfter(target T) error {
+        <span class="cov8" title="1">n := l.findValue(target)
+        if n == nil </span>{
+                <span class="cov8" title="1">return ErrListTarget
+</span>        }
+        <span class="cov8" title="1">if n.next == nil </span>{
+                <span class="cov8" title="1">return ErrListNeighbor
+</span>        }
+        <span class="cov8" title="1">l.Remove(n.next)
+        return nil</span>
+}
+
+func (l *DoublyList[T]) Contains(value T) bool {
+        <span class="cov8" title="1">return l.findValue(value) != nil
+</span>}
+
+func (l *DoublyList[T]) Get(index int) (T, error) {
+        <span class="cov8" title="1">if index &lt; 0 || index &gt;= l.count </span>{
+                <span class="cov8" title="1">var zero T
+                return zero, ErrListIndex
+</span>        }
+        // Начинаем обход с ближайшего конца списка.
+        <span class="cov8" title="1">if index &lt; l.count/2 </span>{
+                <span class="cov8" title="1">n := l.head
+                for i := 0; i &lt; index; i++ </span>{
+                        <span class="cov8" title="1">n = n.next
+</span>                }
+                <span class="cov8" title="1">return n.Value, nil</span>
+        }
+        <span class="cov8" title="1">n := l.tail
+        for i := l.count - 1; i &gt; index; i-- </span>{
+                <span class="cov8" title="1">n = n.prev
+</span>        }
+        <span class="cov8" title="1">return n.Value, nil</span>
+}
 </pre>
 		
 		<pre class="file" id="file5" style="display: none">package ds
+
+import (
+        "encoding/gob"
+        "encoding/json"
+        "io"
+        "os"
+)
+
+func writeFile(path string, encode func(io.Writer) error) error {
+        <span class="cov8" title="1">f, err := os.Create(path)
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">err = encode(f)
+        closeErr := f.Close()
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">return closeErr</span>
+}
+
+func readFile(path string, decode func(io.Reader) error) error {
+        <span class="cov8" title="1">f, err := os.Open(path)
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">err = decode(f)
+        closeErr := f.Close()
+        if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">return closeErr</span>
+}
+
+// SaveBinaryFile записывает последовательность в бинарный файл Gob.
+func SaveBinaryFile[T any](path string, values []T) error {
+        <span class="cov8" title="1">return writeFile(path, func(w io.Writer) error </span>{
+                <span class="cov8" title="1">return gob.NewEncoder(w).Encode(values)
+</span>        })
+}
+
+// LoadBinaryFile декодирует данные до изменения объекта.
+func LoadBinaryFile[T any](path string, insert func(T)) error {
+        <span class="cov8" title="1">var values []T
+        err := readFile(path, func(r io.Reader) error </span>{
+                <span class="cov8" title="1">return gob.NewDecoder(r).Decode(&amp;values)
+</span>        })
+        <span class="cov8" title="1">if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">for _, v := range values </span>{
+                <span class="cov8" title="1">insert(v)
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func SaveTextFile[T any](path string, values []T) error {
+        <span class="cov8" title="1">return writeFile(path, func(w io.Writer) error </span>{
+                <span class="cov8" title="1">return json.NewEncoder(w).Encode(values)
+</span>        })
+}
+
+func LoadTextFile[T any](path string, insert func(T)) error {
+        <span class="cov8" title="1">var values []T
+        err := readFile(path, func(r io.Reader) error </span>{
+                <span class="cov8" title="1">return json.NewDecoder(r).Decode(&amp;values)
+</span>        })
+        <span class="cov8" title="1">if err != nil </span>{
+                <span class="cov8" title="1">return err
+</span>        }
+        <span class="cov8" title="1">for _, v := range values </span>{
+                <span class="cov8" title="1">insert(v)
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Таблица с цепочками: сохраняются все пары ключ — значение.
+func SaveBinaryEntriesFile[V any](path string, each func(func(string, V))) error {
+        <span class="cov8" title="1">var entries []Entry[V]
+        each(func(k string, v V) </span>{ <span class="cov8" title="1">entries = append(entries, Entry[V]{k, v}) }</span>)
+        <span class="cov8" title="1">return SaveBinaryFile(path, entries)</span>
+}
+
+func LoadBinaryEntriesFile[V any](path string, put func(string, V)) error {
+        <span class="cov8" title="1">return LoadBinaryFile(path, func(e Entry[V]) </span>{ <span class="cov8" title="1">put(e.Key, e.Value) }</span>)
+}
+
+func SaveTextEntriesFile[V any](path string, each func(func(string, V))) error {
+        <span class="cov8" title="1">var entries []Entry[V]
+        each(func(k string, v V) </span>{ <span class="cov8" title="1">entries = append(entries, Entry[V]{k, v}) }</span>)
+        <span class="cov8" title="1">return SaveTextFile(path, entries)</span>
+}
+
+func LoadTextEntriesFile[V any](path string, put func(string, V)) error {
+        <span class="cov8" title="1">return LoadTextFile(path, func(e Entry[V]) </span>{ <span class="cov8" title="1">put(e.Key, e.Value) }</span>)
+}
+
+// Открытая адресация: сохраняются пары и параметры таблицы.
+func SaveOpenBinaryFile[V any](path string, table *OpenTable[V]) error {
+        <span class="cov8" title="1">return writeFile(path, func(w io.Writer) error </span>{ <span class="cov8" title="1">return SaveBinaryTable(w, table) }</span>)
+}
+
+func LoadOpenBinaryFile[V any](path string) (*OpenTable[V], error) {
+        <span class="cov8" title="1">var table *OpenTable[V]
+        err := readFile(path, func(r io.Reader) error </span>{
+                <span class="cov8" title="1">var e error
+                table, e = LoadBinaryTable[V](r)
+                return e
+</span>        })
+        <span class="cov8" title="1">return table, err</span>
+}
+
+func SaveOpenTextFile[V any](path string, table *OpenTable[V]) error {
+        <span class="cov8" title="1">return writeFile(path, func(w io.Writer) error </span>{ <span class="cov8" title="1">return SaveOpenText(w, table) }</span>)
+}
+
+func LoadOpenTextFile[V any](path string) (*OpenTable[V], error) {
+        <span class="cov8" title="1">var table *OpenTable[V]
+        err := readFile(path, func(r io.Reader) error </span>{
+                <span class="cov8" title="1">var e error
+                table, e = LoadOpenText[V](r)
+                return e
+</span>        })
+        <span class="cov8" title="1">return table, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package ds
 
 type fullNode struct {
         value       string
@@ -545,7 +791,7 @@ func (t *FullBinaryTree) IsFull() bool     { <span class="cov8" title="1">return
 func (t *FullBinaryTree) Values() []string { <span class="cov8" title="1">return append([]string(nil), t.order...) }</span>
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package ds
+		<pre class="file" id="file7" style="display: none">package ds
 
 // mix — финальное перемешивание битов (из MurmurHash3), чтобы остаток
 // от деления на размер таблицы зависел от всех битов хеша.
@@ -578,7 +824,7 @@ func hashPoly(s string, seed uint64) uint64 {
 }
 </pre>
 		
-		<pre class="file" id="file7" style="display: none">package ds
+		<pre class="file" id="file8" style="display: none">package ds
 
 import (
         "encoding/json"
@@ -658,7 +904,7 @@ func restoreOpen[V any](s OpenSnapshot[V]) (*OpenTable[V], error) {
 }
 </pre>
 		
-		<pre class="file" id="file8" style="display: none">package ds
+		<pre class="file" id="file9" style="display: none">package ds
 
 type slotState uint8
 
@@ -867,7 +1113,7 @@ func (t *OpenTable[V]) rebuild(size int) {
 }
 </pre>
 		
-		<pre class="file" id="file9" style="display: none">package ds
+		<pre class="file" id="file10" style="display: none">package ds
 
 import "errors"
 
@@ -891,7 +1137,7 @@ func (q *QueueADT) Pop() (string, error) {
 func (q *QueueADT) Values() []string { <span class="cov8" title="1">return append([]string(nil), q.data...) }</span>
 </pre>
 		
-		<pre class="file" id="file10" style="display: none">package ds
+		<pre class="file" id="file11" style="display: none">package ds
 
 import (
         "encoding/json"
@@ -909,7 +1155,7 @@ func LoadText(r io.Reader) ([]string, error) {
 </span>}
 </pre>
 		
-		<pre class="file" id="file11" style="display: none">package ds
+		<pre class="file" id="file12" style="display: none">package ds
 
 import "sort"
 
@@ -959,7 +1205,19 @@ func (s *Set) Values() []string {
 }
 </pre>
 		
-		<pre class="file" id="file12" style="display: none">package ds
+		<pre class="file" id="file13" style="display: none">package ds
+
+import (
+        "errors"
+        "reflect"
+)
+
+var (
+        ErrListEmpty    = errors.New("list is empty")
+        ErrListTarget   = errors.New("list value not found")
+        ErrListNeighbor = errors.New("no adjacent list element")
+        ErrListIndex    = errors.New("invalid list index")
+)
 
 type snode[T any] struct {
         value T
@@ -1037,14 +1295,138 @@ func (l *SinglyList[T]) Each(f func(*T)) {
 func (l *SinglyList[T]) Len() int {
         <span class="cov8" title="1">return l.count
 </span>}
+
+// InsertBefore вставляет значение перед первым вхождением target.
+func (l *SinglyList[T]) InsertBefore(target, value T) error {
+        <span class="cov8" title="1">var prev *snode[T]
+        for n := l.head; n != nil; prev, n = n, n.next </span>{
+                <span class="cov8" title="1">if !reflect.DeepEqual(n.value, target) </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">if prev == nil </span>{
+                        <span class="cov8" title="1">l.PushFront(value)
+</span>                } else {
+                        <span class="cov8" title="1">prev.next = &amp;snode[T]{value: value, next: n}
+                        l.count++
+</span>                }
+                <span class="cov8" title="1">return nil</span>
+        }
+        <span class="cov8" title="1">return ErrListTarget</span>
+}
+
+// InsertAfter вставляет значение после первого вхождения target.
+func (l *SinglyList[T]) InsertAfter(target, value T) error {
+        <span class="cov8" title="1">for n := l.head; n != nil; n = n.next </span>{
+                <span class="cov8" title="1">if !reflect.DeepEqual(n.value, target) </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">if n == l.tail </span>{
+                        <span class="cov8" title="1">l.PushBack(value)
+</span>                } else {
+                        <span class="cov8" title="1">n.next = &amp;snode[T]{value: value, next: n.next}
+                        l.count++
+</span>                }
+                <span class="cov8" title="1">return nil</span>
+        }
+        <span class="cov8" title="1">return ErrListTarget</span>
+}
+
+func (l *SinglyList[T]) RemoveFront() error {
+        <span class="cov8" title="1">if l.head == nil </span>{
+                <span class="cov8" title="1">return ErrListEmpty
+</span>        }
+        <span class="cov8" title="1">l.head = l.head.next
+        l.count--
+        if l.head == nil </span>{
+                <span class="cov8" title="1">l.tail = nil
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *SinglyList[T]) RemoveBack() error {
+        <span class="cov8" title="1">if l.head == nil </span>{
+                <span class="cov8" title="1">return ErrListEmpty
+</span>        }
+        <span class="cov8" title="1">if l.head == l.tail </span>{
+                <span class="cov8" title="1">return l.RemoveFront()
+</span>        }
+        <span class="cov8" title="1">n := l.head
+        for n.next != l.tail </span>{
+                <span class="cov8" title="1">n = n.next
+</span>        }
+        <span class="cov8" title="1">n.next = nil
+        l.tail = n
+        l.count--
+        return nil</span>
+}
+
+func (l *SinglyList[T]) RemoveValue(value T) error {
+        <span class="cov8" title="1">if !l.RemoveFirst(func(v *T) bool </span>{ <span class="cov8" title="1">return reflect.DeepEqual(*v, value) }</span>) {
+                <span class="cov8" title="1">return ErrListTarget
+</span>        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *SinglyList[T]) RemoveBefore(target T) error {
+        <span class="cov8" title="1">var before, prev *snode[T]
+        for n := l.head; n != nil; before, prev, n = prev, n, n.next </span>{
+                <span class="cov8" title="1">if !reflect.DeepEqual(n.value, target) </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">if prev == nil </span>{
+                        <span class="cov8" title="1">return ErrListNeighbor
+</span>                }
+                <span class="cov8" title="1">if before == nil </span>{
+                        <span class="cov8" title="1">return l.RemoveFront()
+</span>                }
+                <span class="cov8" title="1">before.next = n
+                l.count--
+                return nil</span>
+        }
+        <span class="cov8" title="1">return ErrListTarget</span>
+}
+
+func (l *SinglyList[T]) RemoveAfter(target T) error {
+        <span class="cov8" title="1">for n := l.head; n != nil; n = n.next </span>{
+                <span class="cov8" title="1">if !reflect.DeepEqual(n.value, target) </span>{
+                        <span class="cov8" title="1">continue</span>
+                }
+                <span class="cov8" title="1">if n.next == nil </span>{
+                        <span class="cov8" title="1">return ErrListNeighbor
+</span>                }
+                <span class="cov8" title="1">n.next = n.next.next
+                if n.next == nil </span>{
+                        <span class="cov8" title="1">l.tail = n
+</span>                }
+                <span class="cov8" title="1">l.count--
+                return nil</span>
+        }
+        <span class="cov8" title="1">return ErrListTarget</span>
+}
+
+func (l *SinglyList[T]) Contains(value T) bool {
+        <span class="cov8" title="1">return l.Find(func(v *T) bool </span>{ <span class="cov8" title="1">return reflect.DeepEqual(*v, value) }</span>) != nil
+}
+
+func (l *SinglyList[T]) Get(index int) (T, error) {
+        <span class="cov8" title="1">if index &lt; 0 || index &gt;= l.count </span>{
+                <span class="cov8" title="1">var zero T
+                return zero, ErrListIndex
+</span>        }
+        <span class="cov8" title="1">n := l.head
+        for i := 0; i &lt; index; i++ </span>{
+                <span class="cov8" title="1">n = n.next
+</span>        }
+        <span class="cov8" title="1">return n.value, nil</span>
+}
 </pre>
 		
-		<pre class="file" id="file13" style="display: none">package ds
+		<pre class="file" id="file14" style="display: none">package ds
 
 import "errors"
 
 // ErrEmptyStack — операция над пустым стеком.
-var ErrEmptyStack = errors.New("Stack is empty")
+var ErrEmptyStack = errors.New("stack is empty")
 
 // Stack — АТД «Стек» (LIFO).
 type Stack[T any] struct {

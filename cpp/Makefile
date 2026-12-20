@@ -2,7 +2,7 @@ CXX=g++
 FLAGS=-std=c++17 -Wall -Wextra -Wpedantic -O0 -g
 SRC=Serialization.cpp Array.cpp ForwardList.cpp List.cpp Queue.cpp Stack.cpp FullBinaryTree.cpp
 .PHONY: test coverage lint clean
-tests: tests.cpp $(SRC) framework_cases.h
+tests: tests.cpp $(SRC) $(wildcard *.h)
 	$(CXX) $(FLAGS) --coverage tests.cpp $(SRC) -o $@
 test: tests
 	./tests
@@ -53,3 +53,7 @@ coverage-modes: coverage-frameworks
 	 (cd .coverage-gtest && rm -f *.gcda *.gcov && ./runner --gtest_filter=Lab3.$${mode}_mode && gcov runner-*.gcno >/dev/null && python3 ../coverage.py --only OpenTable.h --output ../coverage-gtest-$$mode.html); \
 	 (cd .coverage-catch2 && rm -f *.gcda *.gcov && ./runner $${mode}_mode && gcov runner-*.gcno >/dev/null && python3 ../coverage.py --only OpenTable.h --output ../coverage-catch2-$$mode.html); \
 	done
+
+.PHONY: file-demo
+file-demo: demo/file_demo.cpp $(SRC) $(wildcard *.h)
+	$(CXX) $(FLAGS) demo/file_demo.cpp $(SRC) -o file-demo

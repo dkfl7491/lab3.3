@@ -4,8 +4,8 @@ coverage-frameworks:
 	$(MAKE) -C cpp coverage-frameworks
 	$(MAKE) go-coverage
 go-coverage:
-	cd go && go test -count=1 ./... -coverprofile=coverage.out && go tool cover -html=coverage.out -o coverage.html && python3 coverage_check.py coverage.out --html coverage-summary.html
-	cd go && go test -count=1 -tags testify ./... -coverprofile=coverage-all.out && go tool cover -html=coverage-all.out -o coverage-all.html && python3 coverage_check.py coverage-all.out --html coverage-all-summary.html
+	cd go && go test -count=1 ./ds -coverprofile=coverage.out && go tool cover -html=coverage.out -o coverage.html && python3 coverage_check.py coverage.out --html coverage-summary.html
+	cd go && go test -count=1 -tags testify ./ds -coverprofile=coverage-all.out && go tool cover -html=coverage-all.out -o coverage-all.html && python3 coverage_check.py coverage-all.out --html coverage-all-summary.html
 coverage-modes:
 	$(MAKE) -C cpp coverage-modes
 	cd go && set -e; for mode in linear double; do \

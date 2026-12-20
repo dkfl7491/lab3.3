@@ -2,7 +2,7 @@ from pathlib import Path
 import html
 import argparse
 p=argparse.ArgumentParser(); p.add_argument("--output",default="coverage.html"); p.add_argument("--minimum",type=float,default=85); p.add_argument("--only", nargs="+"); args=p.parse_args()
-files=['Array.cpp','ForwardList.cpp','List.cpp','Queue.cpp','Stack.cpp','FullBinaryTree.cpp','Hash.h','HashSet.h','OpenTable.h','Serialization.cpp','ObjectIO.h']
+files=['Array.cpp','ForwardList.cpp','List.cpp','Queue.cpp','Stack.cpp','FullBinaryTree.cpp','Hash.h','HashSet.h','OpenTable.h','Serialization.cpp','ObjectIO.h','FileIO.h']
 if args.only: files=args.only
 parts=[]; total=hit=0
 failed=[]; table=[]

@@ -129,3 +129,111 @@ inline void case_mode(bool mode) {
     OpenTable<std::string> a(mode),b(mode); a.put("a","b");roundtrip(a,b);LAB_EQUAL(*b.find("a"),"b");
     LAB_CHECK(!b.erase("missing"));
 }
+
+#include "FileIO.h"
+#include <chrono>
+#include <filesystem>
+
+// Each run uses its own directory, removed after the scenario.
+class TestDirectory {
+public:
+    std::filesystem::path path;
+    TestDirectory() {
+        auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+        path = std::filesystem::temp_directory_path() /
+            ("lab3-file-test-" + std::to_string(stamp));
+        if (!std::filesystem::create_directory(path))
+            throw std::runtime_error("cannot create test directory");
+    }
+    ~TestDirectory() {
+        std::error_code ec;
+        std::filesystem::remove_all(path, ec);
+    }
+};
+
+template<class T>
+void fileRoundtrip(const std::filesystem::path& path, const T& source, T& restored)
+{
+    saveObjectFile(path, source);
+    LAB_CHECK(std::filesystem::is_regular_file(path));
+    LAB_CHECK(std::filesystem::file_size(path) >= 4);
+    loadObjectFile(path, restored);
+    std::stringstream expected, actual;
+    saveObject(expected, source);
+    saveObject(actual, restored);
+    LAB_EQUAL(expected.str(), actual.str());
+
+    LAB_THROW(saveObjectFile(path / "invalid", source), std::runtime_error);
+    LAB_THROW(loadObjectFile(path / "invalid", restored), std::runtime_error);
+}
+
+inline void case_file_serialization()
+{
+    TestDirectory temp;
+    const auto path = temp.path / "state.bin";
+    const std::string unusual("a\0b", 3);
+    const std::vector<std::string> values = {"", "hello world", "строка", unusual};
+
+    ArrayADT a, a2;
+    SinglyList s, s2;
+    DoublyList d, d2;
+    QueueADT q, q2;
+    StackADT st, st2;
+    FullBinaryTree tree, tree2;
+    HashSet set, set2;
+
+    for (const auto& value : values) {
+        a.push(value);
+        s.pushBack(value);
+        d.pushBack(value);
+        q.push(value);
+        st.push(value);
+        tree.insert(value);
+        set.add(value);
+    }
+    fileRoundtrip(path, a, a2);
+    fileRoundtrip(path, s, s2);
+    fileRoundtrip(path, d, d2);
+    fileRoundtrip(path, q, q2);
+    fileRoundtrip(path, st, st2);
+    fileRoundtrip(path, tree, tree2);
+    fileRoundtrip(path, set, set2);
+    LAB_CHECK(s2.values() == values);
+    LAB_CHECK(d2.values() == values);
+    LAB_EQUAL(q2.pop(), values.front());
+    LAB_EQUAL(st2.pop(), values.back());
+    LAB_CHECK(tree2.values() == tree.values());
+    LAB_CHECK(set2.has(unusual));
+
+    for (bool mode : {false, true}) {
+        OpenTable<std::string> h(mode), h2(mode);
+        h.put("key", "value");
+        fileRoundtrip(path, h, h2);
+        LAB_CHECK(h2.contains("key"));
+        LAB_EQUAL(*h2.find("key"), "value");
+
+        OpenTable<int> numbers(mode), numbers2(mode);
+        numbers.put("count", -42);
+        fileRoundtrip(path, numbers, numbers2);
+        LAB_CHECK(numbers2.contains("count"));
+        LAB_EQUAL(*numbers2.find("count"), -42);
+
+        std::stringstream odd, invalid;
+        saveBinary(odd, {"key"});
+        LAB_THROW(loadObject(odd, numbers2), std::runtime_error);
+        saveBinary(invalid, {"key", "12x"});
+        LAB_THROW(loadObject(invalid, numbers2), std::runtime_error);
+    }
+
+    // Empty object and corrupted file.
+    ArrayADT empty, empty2;
+    fileRoundtrip(path, empty, empty2);
+    LAB_EQUAL(empty2.size(), 0u);
+    {
+        std::ofstream out(path, std::ios::binary | std::ios::trunc);
+        out.put('x');
+    }
+    ArrayADT invalid;
+    LAB_THROW(loadObjectFile(path, invalid), std::runtime_error);
+    LAB_EQUAL(invalid.size(), 0u);
+}

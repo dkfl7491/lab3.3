@@ -4,8 +4,9 @@ package ds
 
 import (
 	"bytes"
-	"github.com/stretchr/testify/require"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 )
 
 func TestTestifyArray(t *testing.T) {
@@ -84,4 +85,29 @@ func TestTestifyProbingMode(t *testing.T) {
 			require.Zero(t, h.Len())
 		})
 	}
+}
+
+func TestTestifyAllListOperations(t *testing.T) {
+	run := func(t *testing.T, list listOperations, front, back func(string)) {
+		t.Helper()
+		exerciseList(t, list, front, back,
+			func(want, got any) { require.Equal(t, want, got) },
+			func(err error) { require.NoError(t, err) },
+			func(err, want error) { require.ErrorIs(t, err, want) })
+	}
+	t.Run("singly", func(t *testing.T) {
+		var l SinglyList[string]
+		run(t, &l, l.PushFront, l.PushBack)
+	})
+	t.Run("doubly", func(t *testing.T) {
+		var l DoublyList[string]
+		run(t, &l, func(s string) { l.PushFront(s) }, func(s string) { l.PushBack(s) })
+	})
+}
+
+func TestTestifyFileSerialization(t *testing.T) {
+	exerciseFileSerialization(t,
+		func(err error) { require.NoError(t, err) },
+		func(want, got any) { require.Equal(t, want, got) },
+		func(err error) { require.Error(t, err) })
 }

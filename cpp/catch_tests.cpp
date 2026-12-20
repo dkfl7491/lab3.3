@@ -15,3 +15,4 @@ TEST_CASE("empty_objects") { case_empty_objects(); }
 
 TEST_CASE("linear_mode") { case_mode(false); }
 TEST_CASE("double_mode") { case_mode(true); }
+TEST_CASE("file_serialization") { case_file_serialization(); }

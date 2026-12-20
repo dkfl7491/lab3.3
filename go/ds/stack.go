@@ -3,7 +3,7 @@ package ds
 import "errors"
 
 // ErrEmptyStack — операция над пустым стеком.
-var ErrEmptyStack = errors.New("Stack is empty")
+var ErrEmptyStack = errors.New("stack is empty")
 
 // Stack — АТД «Стек» (LIFO).
 type Stack[T any] struct {

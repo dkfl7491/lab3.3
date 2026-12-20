@@ -16,3 +16,4 @@ BOOST_AUTO_TEST_CASE(empty_objects) { case_empty_objects(); }
 
 BOOST_AUTO_TEST_CASE(linear_mode) { case_mode(false); }
 BOOST_AUTO_TEST_CASE(double_mode) { case_mode(true); }
+BOOST_AUTO_TEST_CASE(file_serialization) { case_file_serialization(); }
